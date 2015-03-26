@@ -8,7 +8,7 @@ provisioning.
 
 Visit the [OCP ONIE
 Wiki](http://www.opencompute.org/wiki/Networking/ONIE) for the most up
-to date information.
+to date information about the Open Compute Project.
 
 ## Documentation
 
