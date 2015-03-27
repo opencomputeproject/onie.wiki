@@ -138,24 +138,24 @@ LOADER=> boot
 **PASS Criteria: ONIE installs the specified image. Test 2.**
 
 ### Local file systems (USB for example)
-Prior to booting ONIE, a USB memory stick with an ONIE image conforming to the naming scheme [XXX].  Boot device.  *This test is only valid for those devices that contain a USB port.*
+Prior to booting ONIE, a USB memory stick with an ONIE image conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].  Boot device.  *This test is only valid for those devices that contain a USB port.*
 
 **PASS Criteria: ONIE installs image from USB device using all options of the naming scheme. Tests 3 - 7.**
 
 ### Exact URLs from DHCPv4
 
-Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured to parse out VIVSO (defined [XXX]) and other DHCP options.  When using ```default-url```, please ensure the appropriate service (ftp, http, or tftp) is enabled.
+Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured to parse out [[VIVSO | Design-Spec-SW-Image-Discovery#vendor-identifying-vendor-specific-information-vivso]] and other DHCP options.  When using ```default-url```, please ensure the appropriate service (ftp, http, or tftp) is enabled.
 
 **PASS Criteria:  ONIE installs image using Exact URLs from DHCPv4 (all 4 targets).  Tests 8 - 11.**
 
 ### Inexact URLs (Partial URLs) based on DHCP responses
-Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured with four options (configured one at a time).  Please refer to Inexact URLs based on DHCP responses[XXX] for the four options.  All options except for the TFTP bootfile, will locate the image by conforming to the naming scheme defined [XXX].
+Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured with four options (configured one at a time).  Please refer to [[Inexact URLs | Design-Spec-SW-Image-Discovery#partial-installer-urls]] based on DHCP responses for the four options.  All options except for the TFTP bootfile, will locate the image by conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
 
 **PASS Criteria: ONIE installs image using Inexact URLs from 4 DHCPv4 options (all 16 tests). Tests 12 - 27.**
 
 ### IPv6 Neighbors
 
-Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and running a web server with the ONIE images conforming to the naming scheme [XXX].
+Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
 
 **PASS Criteria: ONIE installs image from IPv6 neighbor device using all options of the naming scheme. Tests 28 - 32.**
 
@@ -194,24 +194,24 @@ LOADER=> boot
 **PASS Criteria: ONIE updates the specified image. Test 38.**
 
 ### Local file systems (USB for example)
-Prior to booting ONIE, a USB memory stick with an ONIE image conforming to the naming scheme [XXX].  Boot device.  *This test is only valid for those devices that contain a USB port.*
+Prior to booting ONIE, a USB memory stick with an ONIE image conforming to the naming scheme [[naming scheme | Design-Spec-SW-Updating-ONIE#specifying-the-updater-url]].  Boot device.  *This test is only valid for those devices that contain a USB port.*
 
 **PASS Criteria: ONIE updates image from USB device using all options of the naming scheme. Tests 39 - 43.**
 
 ### Exact URLs from DHCPv4
 
-Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured to parse out VIVSO (defined [XXX]) and other DHCP options.  When using ```default-url```, please ensure the appropriate service (ftp, http, or tftp) is enabled.
+Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured to parse out [[VIVSO | Design-Spec-SW-Image-Discovery#vendor-identifying-vendor-specific-information-vivso]] and other DHCP options.  When using ```default-url```, please ensure the appropriate service (ftp, http, or tftp) is enabled.
 
 **PASS Criteria:  ONIE updates image using Exact URLs from DHCPv4 (all 4 targets).  Tests 44 - 47.**
 
 ### Inexact URLs (Partial URLs) based on DHCP responses
-Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured with four options (configured one at a time).  Please refer to Inexact URLs based on DHCP responses[XXX] for the four options.  All options except for the TFTP bootfile, will locate the image by conforming to the naming scheme defined [XXX].
+Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured with four options (configured one at a time).  Please refer to [[Inexact URLs | Design-Spec-SW-Image-Discovery#partial-installer-urls]] based on DHCP responses for the four options.  All options except for the TFTP bootfile, will locate the image by conforming to the [[naming scheme | Design-Spec-SW-Updating-ONIE#specifying-the-updater-url]].
 
 **PASS Criteria: ONIE updates image using Inexact URLs from 4 DHCPv4 options (all 16 tests). Tests 48 - 63.**
 
 ### IPv6 Neighbors
 
-Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and running a web server with the ONIE images conforming to the naming scheme [XXX].
+Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Updating-ONIE#specifying-the-updater-url]].
 
 **PASS Criteria: ONIE updates image from IPv6 neighbor device using all options of the naming scheme. Tests 64 - 68.**
 
