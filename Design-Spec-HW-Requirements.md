@@ -1,6 +1,8 @@
 <!---
    Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2014 Pete Bratach <pete@cumulusnetworks.com>
+   Copyright (C) 2014-2015 Matt Peterson <matt@cumulusnetworks.com>
+   Copyright (C) 2014-2015 Carlos Cardenas <carlos@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
