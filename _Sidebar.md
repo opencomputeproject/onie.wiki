@@ -34,7 +34,6 @@
   * [[Debugging|Debugging]]
   * [[Contributing|Contributing]]
   * [[Porting Guide|Porting-Guide]]
-  * [[Testing Guide|Testing-Guide]]
 * [[Demonstration OS|Demo-OS]]
 * [[Demonstration Diag|Demo-Diag]]
 * [[Release Cycle|Release-Cycle]]
