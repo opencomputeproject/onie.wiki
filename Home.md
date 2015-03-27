@@ -22,7 +22,7 @@ When you are ready to dive deeper read these pages:
   * [[Building|Building-ONIE]]
   * [[Contributing|Contributing]]
   * [[Porting Guide|Porting-Guide]]
-  * [[Testing Guide|Testing-Guide]]
+  * [[Testing and Certification|Testing-and-Certification]]
 
 ## Mailing List
 
