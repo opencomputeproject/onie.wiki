@@ -77,7 +77,7 @@ some general comments regarding patch submission:
 1.  To upstream patches, send patches to the mailing list using the
     output of
     [git format-patch](https://www.kernel.org/pub/software/scm/git/docs/git-format-patch.html). This
-    ensures the patch is appropriately attributed to you.
+    ensures the patch is appropriately attributed to you.  Using `git send-email` is *strongly* recommended to avoid encoding problems -- follow these guidelines: https://www.kernel.org/doc/Documentation/email-clients.txt 
 1.  Alternatively you can use GitHub
     [git pull requests](https://help.github.com/articles/using-pull-requests)
     for upstreaming your patches. The ONIE project is following the
