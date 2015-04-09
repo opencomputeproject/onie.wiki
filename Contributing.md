@@ -80,6 +80,7 @@ some general comments regarding patch submission:
     ensures the patch is appropriately attributed to you.
   1.  Follow these guidelines: https://www.kernel.org/doc/Documentation/email-clients.txt
   1.  Using `git send-email` is *strongly* recommended to avoid encoding problems
+  1.  Inline text patches are prepared as we can comment directly in email replies (avoid attachments)
   1.  Attachments of types other than `text/plain` will not be accepted.
 1.  Alternatively you can use GitHub
     [git pull requests](https://help.github.com/articles/using-pull-requests)
