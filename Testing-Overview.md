@@ -60,7 +60,7 @@ Prior to the start of the testing the ONIE device, the ONIE Certification lab wi
 3. Perform warm reboot 20 x AC power cycles
 4. Perform cold boot 20 x AC power cycles
 
-**PASS Criteria: Switch boots from warm and cold boot.  Tests 0 and 1.
+**PASS Criteria: Switch boots from warm and cold boot.  Tests 0 and 1.**
 
 ## Preliminary
 
