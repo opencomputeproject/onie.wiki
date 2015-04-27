@@ -8,7 +8,7 @@
 This is a draft proposal defining how the Open Network Install
 Environment (ONIE) integrates with x86 based Unified Extensible
 Firmware Interface
-([UEFI](en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface))
+([UEFI](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface))
 systems.
 
 ### Overview
