@@ -3,7 +3,7 @@
    SPDX-License-Identifier:     GPL-2.0
 -->
 
-## UEFI Support (DRAFT)
+## ONIE UEFI Support (DRAFT)
 
 This is a draft design specification defining how the Open Network
 Install Environment (ONIE) integrates with x86 based Unified
@@ -11,10 +11,46 @@ Extensible Firmware Interface
 ([UEFI](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface))
 systems.
 
-As input to this specification see the related
-[[ONIE UEFI Requirements|Requirements-x86-UEFI-DRAFT]].
+## Overview
 
-### Target UEFI Version
+Currently for x86, ONIE supports legacy
+[BIOS](http://en.wikipedia.org/wiki/BIOS) firmware or a UEFI system
+running in BIOS legacy mode, sometimes called "Compatibility Support
+Module"
+[CSM](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface#CSM_booting).
+
+Supporting UEFI will be a *good* thing, simplifying a number of ONIE
+design points on x86 platforms.  Among the benefits:
+
+* UEFI is now a standard for x86 servers.  Requiring ONIE compatible
+  systems to support a specific UEFI version, is a very specific
+  target for hardware vendors to aim for.
+
+* ONIE and network operating systems (NOS) can interoperate using a
+  much less complicated method than the current BIOS based method.
+
+* Easier to support multiple operating systems installed on the same
+  machine.
+
+* UEFI is the only way to support future ARM64 platforms.
+
+## ONIE Requirements
+
+All the existing x86 requirements from
+[[x86 HW Requirements|Design-Spec-x86-HW-Requirements]], plus the
+following:
+
+- Provide an "UEFI aware" environment for network operating system
+  (NOS) installers to perform the installation task.
+
+- Allow multiple operating system installations to coexist.
+
+- Provide ONIE-NOS interfaces in terms of UEFI primitives.
+
+These requirements attempt to capture what the ONIE project, hardware
+vendors and end customers want to see for ONIE on UEFI.
+
+## Target UEFI Version
 
 At the time of this writing the current UEFI specification version is
 2.4 (errata B).
@@ -25,7 +61,7 @@ numbers from the UEFI specification, version 2.4 (errata B).
 
 The design described herein targets that UEFI version or later.
 
-### ONIE and UEFI Integration
+## ONIE and UEFI Integration
 
 ONIE is primarily concerned with the life cycle of an operation
 system, including:
@@ -44,7 +80,7 @@ In order for ONIE, which is Linux based, to inter-operate with these
 global variables a number of additional software configurations and
 programs are required.
 
-#### Linux Kernel Support for UEFI
+### Linux Kernel Support for UEFI
 
 The Linux kernel configuration must enable the following configuration
 options:
@@ -56,12 +92,12 @@ options:
 The `CONFIG_EFIVAR_FS` option exports the UEFI global variables in
 `/sys/firmware/efi/efivars`.
 
-#### UEFI User Space Tools
+### UEFI User Space Tools
 
 ONIE requires a few additional user space tools to inter-operate in a
 UEFI environment.
 
-##### efibootmgr and efivar
+#### efibootmgr and efivar
 
 The [efibootmgr(8)](https://github.com/rhinstaller/efibootmgr) utility
 is used to manipulate the UEFI global variables.  In particular the
@@ -84,7 +120,7 @@ The efibootmgr utility depends on the
 [efivar library](https://github.com/rhinstaller/efivar), which must
 also be present in the ONIE runtime.
 
-##### FAT File System Support and Tools
+#### FAT File System Support and Tools
 
 The UEFI specification requires the use of the FAT file system for the
 [EFI System Partition (ESP)](http://en.wikipedia.org/wiki/EFI_System_partition).
@@ -97,11 +133,11 @@ present:
 - `mkfs.vfat`  -- create a FAT file system
 - `fsck.vfat`  -- check and repair FAT file systems
 
-### Boot Loader
+## Boot Loader
 TBD
 
-### Linux Kernel
+## Linux Kernel
 TBD
 
-### NOS Interface
+## NOS Interface
 TBD
