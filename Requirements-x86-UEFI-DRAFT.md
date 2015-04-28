@@ -45,6 +45,8 @@ following:
 
 - Provide an "UEFI aware" environment for network operating system
   (NOS) installers to perform the installation task.
+
 - Allow multiple operating system installations to coexist.
+
 - Provide ONIE-NOS interfaces in terms of UEFI primitives.
 
