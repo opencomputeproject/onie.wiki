@@ -16,8 +16,9 @@ As input to this specification see the related
 
 ### Target UEFI Version
 
-At the time of this writing the current UEFI specification version
-is 2.4 (errata B).
+At the time of this writing the current UEFI specification version is
+2.4 (errata B).
+[[Download UEFI 2.4b Specification](http://www.uefi.org/sites/default/files/resources/2_4_Errata_B.pdf)].
 
 As necessary this specification will reference chapters and section
 numbers from the UEFI specification, version 2.4 (errata B).
