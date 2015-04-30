@@ -3,6 +3,33 @@
    SPDX-License-Identifier:     GPL-2.0
 -->
 
+## Table of Contents
+
+* [ONIE UEFI Support (DRAFT)](#onie-uefi-support-draft)
+* [Acronyms](#acronyms)
+* [Overview](#overview)
+* [ONIE Requirements](#onie-requirements)
+* [Target UEFI Version](#target-uefi-version)
+* [ONIE and UEFI Integration](#onie-and-uefi-integration)
+  * [Linux Kernel Support for UEFI](#linux-kernel-support-for-uefi)
+  * [UEFI User Space Tools](#uefi-user-space-tools)
+    * [efibootmgr and efivar](#efibootmgr-and-efivar)
+    * [FAT File System Support and Tools](#fat-file-system-support-and-tools)
+* [UEFI x86 Boot Loader (GRUB-x86_64-efi)](#uefi-x86-boot-loader-grub-x86_64-efi)
+  * [Disk Partition Layout](#disk-partition-layout)
+    * [Partition Table Format](#partition-table-format)
+    * [EFI System Partition (ESP)](#efi-system-partition-esp)
+    * [ONIE-BOOT Partition](#onie-boot-partition)
+  * [Initial ONIE Install](#initial-onie-install)
+* [NOS Installer](#nos-installer)
+* [Chainloading ONIE](#chainloading-onie)
+* [UEFI ONIE NOS Interface](#uefi-onie-nos-interface)
+  * [ONIE Boot Modes](#onie-boot-modes)
+* [Hardware Diagnostics Operating System (Optional)](#hardware-diagnostics-operating-system-optional)
+  * [HDOS Disk Partitioning](#hdos-disk-partitioning)
+  * [GRUB Considerations](#grub-considerations)
+* [UEFI References](#uefi-references)
+
 ## ONIE UEFI Support (DRAFT)
 
 This is a draft design specification defining how the Open Network
@@ -19,6 +46,7 @@ systems.
 | CSM  | UEFI Compatibility Support Module [more](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface#CSM_booting) |
 | ESP  | EFI System Partition [more](http://en.wikipedia.org/wiki/EFI_System_partition) |
 | FBM  | UEFI Firmware Boot Manager |
+| GPT  | GUID Partition Table [more](http://en.wikipedia.org/wiki/GUID_Partition_Table) |
 | GRUB-x86\_64-efi | GRUB2 compiled for x86\_64 CPU with UEFI firmware |
 | GRUB-i386-pc | GRUB2 compiled for i386/x86_64 CPU with BIOS firmware |
 | HDOS | Hardware diagnostics operating system |
@@ -35,15 +63,15 @@ running in BIOS legacy mode, sometimes called "Compatibility Support
 Module"
 [CSM](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface#CSM_booting).
 
-Supporting UEFI will be a *good* thing, simplifying a number of ONIE
-design points on x86 platforms.  Among the benefits:
+Supporting UEFI simplifies a number of ONIE design points on x86
+platforms.  Among the benefits:
 
 * UEFI is now a standard for x86 servers.  Requiring ONIE compatible
   systems to support a specific UEFI version, is a very specific
   target for hardware vendors to aim for.
 
 * ONIE and network operating systems (NOS) can interoperate using a
-  much less complicated method than the current BIOS based method.
+  much less complicated method than the current BIOS based MBR method.
 
 * Easier to support multiple operating systems installed on the same
   machine.
@@ -53,8 +81,8 @@ design points on x86 platforms.  Among the benefits:
 ## ONIE Requirements
 
 All the existing x86 requirements from
-[[x86 HW Requirements|Design-Spec-x86-HW-Requirements]], plus the
-following:
+[[x86 HW Requirements|Design-Spec-x86-HW-Requirements]] continue to
+apply to UEFI, plus the following:
 
 - Provide an "UEFI aware" environment for network operating system
   (NOS) installers to perform the installation task.
@@ -74,6 +102,11 @@ numbers from the UEFI specification, version 2.4 (errata B).
 
 The design described herein targets that UEFI version or later.
 
+As background, the reader is directed to chapter 3 (Boot Manager) and
+section 12.3 (File System Format) for more on how the UEFI boot
+manager locates and executes UEFI images.  See also the
+[UEFI References section](#UEFI-References).
+
 ## ONIE and UEFI Integration
 
 ONIE is primarily concerned with the life cycle of an operation
@@ -85,9 +118,9 @@ system, including:
 
 - scheduling which OS to boot
 
-On a UEFI system the Firmware Boot Manager determines the boot order
-through a number of UEFI global variables, defined in section 3.2 of
-the UEFI specification.
+On a UEFI system the Firmware Boot Manager (FBM) determines the boot
+order through a number of UEFI global variables, defined in section
+3.2 of the UEFI specification.
 
 In order for ONIE, which is Linux based, to inter-operate with these
 global variables a number of additional software configurations and
@@ -104,6 +137,10 @@ options:
 
 The `CONFIG_EFIVAR_FS` option exports the UEFI global variables in
 `/sys/firmware/efi/efivars`.
+
+For more about configuring Linux for UEFI see
+[uefi.txt](https://www.kernel.org/doc/Documentation/x86/x86_64/uefi.txt)
+in the kernel documentation.
 
 ### UEFI User Space Tools
 
@@ -153,18 +190,13 @@ For UEFI systems, ONIE will continue to use the
 rather different manner than legacy BIOS systems.  For UEFI systems
 ONIE uses GRUB-x86\_64-efi, which is GRUB2 compiled for UEFI x86_64
 platforms.  GRUB-x86\_64-efi does not install data into the disk MBR,
-as was the case for legacy BIOS GRUB.  Rather each OS (ONIE included)
-installs its boot loader in a sub-directory of the EFI System
-Partition.
+as was the case for legacy GRUB-i386-pc.  Rather each OS (ONIE
+included) installs its boot loader into a sub-directory of the EFI
+System Partition.
 
 This section describes how ONIE uses GRUB-x86\_64-efi and how the hard
 disk is partitioned.  Further mentions of *GRUB* in this document will
 mean GRUB-x86_64-efi, unless otherwise specified.
-
-As background, the reader is directed to chapter 3 (Boot Manager) and
-section 12.3 (File System Format) for more on the ESP and how the UEFI
-boot manager locates and executes UEFI images.  See also the [FIXME]
-UEFI References section.
 
 ### Disk Partition Layout
 
@@ -172,8 +204,8 @@ The disk partition layout plays a critical role in how ONIE and the
 installed NOS cooperate. This section describes the layout and the
 guidelines by which ONIE and the NOS must abide.
 
-All of the steps described in this section are exercised by the Demo
-OS Installer and Demo OS Runtime that ships with ONIE. See the
+The Demo OS Installer and Demo OS Runtime that ships with ONIE
+exercise all of the steps described in this section.  See the
 [[Demonstration Operating System|Demo-OS#demonstration-operating-system]]
 section for more about the Demo OS.
 
@@ -181,7 +213,8 @@ section for more about the Demo OS.
 
 The UEFI specification strongly recommends the use of the
 [GUID Partition Table](http://en.wikipedia.org/wiki/GUID_Partition_Table)
-(GPT) partition table format and ONIE will follow that recommendation.
+(GPT) partition table format and ONIE will require that
+recommendation.
 
 GPT is the only partition type supported by ONIE on UEFI.
 
@@ -192,18 +225,18 @@ Partition (ESP).  The UEFI specification dictates that this partition:
 
 - Use the GPT partition type GUID `C12A7328-F81F-11D2-BA4B-00A0C93EC93B`
 - Contain a FAT32 file system
-- Contain a directory called `EFI`
+- Contain a directory nameed `EFI`
 
-In the case of ONIE, the UEFI application is GRUB and the UEFI
+In the case of ONIE, the UEFI boot application is GRUB2 and the UEFI
 application path looks like:
 
     EFI/onie/grubx64.efi
 
 #### ONIE-BOOT Partition
 
-Similar to the legacy BIOS ONIE implementation, the ONIE kernel and
-initramfs are contained in a separate ONIE-BOOT partition.  Just as in
-the legacy BIOS case this partition uses the GPT partition type GUID
+Similar to the legacy BIOS ONIE implementation, a separate ONIE-BOOT
+partition contains the ONIE kernel and initramfs.  Just as in the
+legacy BIOS case this partition uses the GPT partition type GUID
 `7412F7D5-A156-4B13-81DC-867174929325`.
 
 > **Note**
@@ -216,19 +249,20 @@ the legacy BIOS case this partition uses the GPT partition type GUID
 ### Initial ONIE Install
 
 ONIE is installed in the factory via the network using PXE or via a
-directly attached USB flash drive.  During this install ONIE will
-reinitialize the primary hard disk.
+directly attached USB flash drive.  During the installation, the ONIE
+installer reinitializes the primary hard disk, erasing all previous
+partitions and data.
 
-The below example assume the hard disk is available as `/dev/sda` from
-Linux.
+The following example assumes the hard disk is available as `/dev/sda`
+from Linux.
 
-During the initial disk provisioning the ONIE installer performs the
+During the initial disk provisioning, the ONIE installer performs the
 following operations:
 
 1.  Creates an empty GPT partition table on the disk
 
-1.  Creates the EFI System Partition (ESP) with appropriate GPT
-    partition type GUID and FAT32 file system
+1.  Creates the ESP with appropriate GPT partition type GUID and FAT32
+    file system
 
 1.  Mounts the ESP on the traditional ESP mount point in Linux:
     `/boot/efi`
@@ -241,7 +275,8 @@ following operations:
 
 1.  Mounts the ONIE-BOOT partition on `/mnt/onie-boot`
 
-1.  Installs ONIE kernel+initramfs into the `ONIE-BOOT` partition
+1.  Installs the ONIE kernel and initramfs into the `ONIE-BOOT`
+    partition
 
 1.  Installs the UEFI version of GRUB into `/boot/efi/EFI/onie/grubx64.efi`
 
@@ -249,7 +284,7 @@ following operations:
 
 1.  Creates a new UEFI `Boot####` entry for `/boot/efi/EFI/onie/grubx64.efi`
 
-1.  Modifies the UEFI `BootOrder` variable to boot ONIE first.
+1.  Modifies the UEFI `BootOrder` variable to boot ONIE first
 
 After installing ONIE, the disk layout looks like:
 
@@ -274,7 +309,7 @@ and the contents of `/boot/efi` looks like:
     /boot/efi                         <-- mount point
     /boot/efi/EFI                     <-- required UEFI directory
     /boot/efi/EFI/onie                <-- ONIE OS directory
-    /boot/efi/EFI/onie/grubx64.efi    <-- ONIE's GRUB UEFI Application
+    /boot/efi/EFI/onie/grubx64.efi    <-- ONIE's GRUB UEFI boot Application
 
 The UEFI `BootOrder` and `BoorCurrent` variables contain:
 
@@ -289,14 +324,13 @@ The UEFI `BootOrder` and `BoorCurrent` variables contain:
 >
 
 > UEFI firmware locates a boot program from the ESP.  The disk MBR is
-> not used in this scheme.
+> not used in this scheme, as was the case for legacy BIOS systems.
 >
-
 > The philosophy here is that the installed NOS creates whatever
 > partitions it needs and installs its UEFI boot loader program into
-> /boot/efi/EFI/<OS>/ in the ESP.
+> `/boot/efi/EFI/<OS>/` in the ESP.
 > 
-> Following that the NOS creates a new UEFI Boot#### entry for the
+> Following that the NOS creates a new UEFI `Boot####` entry for the
 > NOS.  This allows multiple operating systems to coexist on a single
 > hard disk.
 >
@@ -337,6 +371,9 @@ A NOS installer performs the following operations:
 1.  Creates a new UEFI `Boot####` entry for `/boot/efi/EFI/<NOS>/<NOS loader image>`
 
 1.  Modifies the UEFI `BootOrder` variable to boot the NOS first.
+
+1.  For GRUB based operating systems, create a
+    [GRUB chainload menu entry](#Chainloading-ONIE) for ONIE.
 
 As an example consider the case where the user installs CentOS into
 the remaining free space.
@@ -383,34 +420,23 @@ The UEFI BootOrder and BoorCurrent variables contain:
 > CentOS installed its version of GRUB in /boot/efi/EFI/fedora,
 > without disturbing the ONIE partition or files.
 
-## UEFI ONIE NOS Interface
+## Chainloading ONIE
 
-The ONIE NOS interface for UEFI is very similar to the existing
-[x86 NOS Interface](#x86-nos-interface) for legacy BIOS system,
-differing only in the implementation details.
+A NOS that uses GRUB may find it useful to create a GRUB menu entry
+for ONIE.  This menu entry is useful when the user wants to manually
+select the GRUB menu entry.  This method of using one GRUB menu entry
+to load and boot another boot loader is called *chainloading*.
 
-To review, the NOS must be able to launch ONIE in following modes:
-
-- `install`
-- `uninstall`
-- `rescue`
-- `update`
-- `embed`
-
-### Chainloading ONIE from the NOS (GRUB specific)
-
-Additionally, a NOS that uses GRUB may find it useful to create a GRUB
-menu entry for ONIE.  This menu entry is useful when the user wants to
-manually select the GRUB menu entry.  This method of using one GRUB
-menu entry to in turn boot another boot loader is called
-*chainloading*.
-
-An ONIE implementation *must* provide a GRUB helper script, suitable
-for placement into `/etc/grub.d`, that creates the appropriate ONIE
-GRUB chainload entry for the NOS GRUB configuration.  The ONIE repo
-provides the script
+An ONIE implementation *must* provide a GRUB helper script that
+creates an appropriate ONIE GRUB chainload entry for the NOS GRUB
+configuration.  The ONIE repo provides the script
 [`50_onie_grub`](https://github.com/opencomputeproject/onie/blob/master/installer/x86_64/grub.d/50_onie_grub)
 for this purpose.
+
+This script is suitable for placement into the `/etc/grub.d` directory
+in the NOS.  The `update-grub(8)` command, used by many operating
+system providers, uses the helper script when re-generating the
+`grub.cfg` file.
 
 Continuing the previous example, with the ONIE chainload menu entry in
 place, the GRUB menu for CentOS looks something like this after a
@@ -436,10 +462,24 @@ like:
             chainloader /EFI/onie/grubx64.efi
     }
 
-Installing GRUB-x86_64-efi and creating an initial `grub.cfg` file that
-chainloads ONIE is demonstrated by the Demo OS installer. See the
+The Demo OS installer goes through installing GRUB-x86_64-efi and
+creating an initial `grub.cfg` file that chainloads ONIE.  See the
 [[Demonstration Operating System|Demo-OS#demonstration-operating-system]]
 section for more about the Demo OS.
+
+## UEFI ONIE NOS Interface
+
+The ONIE NOS interface for UEFI is very similar to the existing
+[x86 NOS Interface](#x86-nos-interface) for legacy BIOS system,
+differing only in the implementation details.
+
+To review, the NOS must be able to launch ONIE in following modes:
+
+- `install`
+- `uninstall`
+- `rescue`
+- `update`
+- `embed`
 
 ### ONIE Boot Modes
 
@@ -458,8 +498,7 @@ specified by `BootOrder` for subsequent boots.
 To select the "ONIE mode", the NOS uses a tool provided by ONIE called
 `onie-boot-mode`, just as in the legacy BIOS case. See the
 [[x86 NOS Interface|Design-Spec-x86-NOS-Interface#x86-nos-interface]]
-section for more about the `onie-boot-mode` command.  This is the same
-command used by legacy BIOS firmware systems.
+section for more about the `onie-boot-mode` command.
 
 ## Hardware Diagnostics Operating System (Optional)
 
@@ -467,7 +506,7 @@ A hardware diagnostics operating system (HDOS) is treated much like a
 regular NOS.  The same concepts of creating partitions and updating
 UEFI boot variables apply to a HDOS.
 
-The primaary way HDOS installers differ from regular NOS installs is
+The primary way HDOS installers differ from regular NOS installers is
 in the creation of the GPT partition.
 
 ### HDOS Disk Partitioning
@@ -491,8 +530,8 @@ following:
     `-L` option as an example.
 
 The `-DIAG` suffix for the GPT partition name and the GPT `system
-partition` bit announces to ONIE and ONIE compliant NOS installers
-that the partitions are *precious* and should not be modified.
+partition` bit announce to ONIE and ONIE compliant NOS installers that
+the partitions are *precious* and must not be modified.
 
 The ONIE `uninstall` operation must *not* remove or modify partitions
 that meet the above requirements.
@@ -503,17 +542,16 @@ the above requirements.
 ### GRUB Considerations
 
 This section examines the responsibilities and operations of a ONIE
-compliant HDOS.  This is very similar to the e NOS installer
+compliant HDOS installers.  This is very similar to the NOS installer
 operations discussed previously.
 
 A HDOS installer performs the following operations:
 
 1.  Creates a disk partition and file system as described in
-    [HDOS Disk Partitioning](#HDOS-Disk-Partitioning).  This partition
-    contains the HDOS runtime files.
+    [HDOS Disk Partitioning](#HDOS-Disk-Partitioning).
 
-1.  Installs the HDOS files (kernels, initramfs, etc) into its
-    partition.
+1.  Installs the HDOS files (kernels, initramfs, diagnostic programs,
+    etc) into the -DIAG partition
 
 1.  Installs a UEFI boot loader program into `/boot/efi/EFI/<HDOS>/<HDOS loader image>`
 
@@ -567,11 +605,17 @@ The UEFI BootOrder and BoorCurrent variables contain:
 > is only an example.  Any string is acceptable as long as the HDOS
 > disk partitioning requirements are met.
 
+> **Note**
+>
+> After installing the HDOS, notice that the system is still
+> configured to boot ONIE next.  The intention here is that the system
+> shipped from the factory is set to boot ONIE in installer mode.
+
 An ONIE compliant HDOS *should* use the provided GRUB helper script,
 [`50_onie_grub`](https://github.com/opencomputeproject/onie/blob/master/installer/x86_64/grub.d/50_onie_grub),
 to create the appropriate ONIE GRUB chainload entry for the HDOS GRUB
-configuration.  This adds an "ONIE" GRUB menu entry to the HDOS GRUB
-menu *and* adds a "DIAG" GRUB menu to the ONIE GRUB menu.
+configuration.  This adds an `ONIE` GRUB menu entry to the HDOS GRUB
+menu *and* adds a `DIAG` GRUB menu to the ONIE GRUB menu.
 
 Following this the HDOS GRUB menu will look something like:
 
@@ -597,3 +641,11 @@ and the ONIE GRUB menu will look something like:
     | Hardware Vendor Diag                        |
     |                                             |
     +---------------------------------------------+
+
+## UEFI References
+
+* [UEFI Home Page](http://www.uefi.org/)
+* [GUID Partition Table](http://en.wikipedia.org/wiki/GUID_Partition_Table)
+* [UEFI boot: how does that actually work, then?](https://www.happyassassin.net/2014/01/25/uefi-boot-how-does-that-actually-work-then/)
+* [Demystifying UEFI, the long-overdue BIOS replacement](http://www.extremetech.com/computing/96985-demystifying-uefi-the-long-overdue-bios-replacement)
+* [The EFI System Partition and the Default Boot Behavior](http://blog.uncooperative.org/blog/2014/02/06/the-efi-system-partition/)  
