@@ -47,9 +47,6 @@ following:
 
 - Provide ONIE-NOS interfaces in terms of UEFI primitives.
 
-These requirements attempt to capture what the ONIE project, hardware
-vendors and end customers want to see for ONIE on UEFI.
-
 ## Target UEFI Version
 
 At the time of this writing the current UEFI specification version is
@@ -161,7 +158,8 @@ guidelines by which ONIE and the NOS must abide.
 
 All of the steps described in this section are exercised by the Demo
 OS Installer and Demo OS Runtime that ships with ONIE. See the
-[[Demonstration Operating System|Demo-OS#demonstration-operating-system]] section for more about the Demo OS.
+[[Demonstration Operating System|Demo-OS#demonstration-operating-system]]
+section for more about the Demo OS.
 
 #### Partition Table Format
 
@@ -289,7 +287,7 @@ The UEFI `BootOrder` and `BoorCurrent` variables contain:
 > See section 12.3.1.3 of the UEFI specification for more on the
 > directory structure of the ESP.
 
-The initial GRUB menu looks like this:
+The initial ONIE GRUB menu looks like this:
 
         GNU GRUB  version 2.02~beta2+e4a1fe391
 
@@ -399,7 +397,8 @@ provides the script
 for this purpose.
 
 Continuing the previous example, with the ONIE chainload menu entry in
-place, the GRUB menu looks something like this after a reboot:
+place, the GRUB menu for CentOS looks something like this after a
+reboot:
 
        GNU GRUB  version 2.02~beta2+e4a1fe391
 
@@ -428,17 +427,157 @@ section for more about the Demo OS.
 
 ### ONIE Boot Modes
 
-To select which "ONIE mode" the NOS uses a tool provided by ONIE
-called `onie-boot-mode`, just as in the legacy BIOS case. See the
-[[x86 NOS Interface|Design-Spec-x86-NOS-Interface#x86-nos-interface]]
-section for more about the `onie-boot-mode` command.
+From the NOS, rebooting into a particular ONIE boot mode is a two step
+process:
 
-To facilitate a one-time reboot into ONIE a UEFI system sets the UEFI
+1. Configure the system to boot into ONIE on the next boot
+1. Configure the ONIE boot loader to select the request mode
+
+To facilitate a one-time reboot into ONIE, a UEFI system sets the UEFI
 `BootNext` variable to the `Boot####` boot entry corresponding to
 ONIE.  When set, this variable causes the UEFI boot manager to boot
 the requested boot option one time only, returning to the order
 specified by `BootOrder` for subsequent boots.
 
-The ONIE operations of `install`, `rescue`, `update` and `embed` are
-all facilitated by the use of `BootNext ONIE` and `onie-boot-mode`.
+To select the "ONIE mode", the NOS uses a tool provided by ONIE called
+`onie-boot-mode`, just as in the legacy BIOS case. See the
+[[x86 NOS Interface|Design-Spec-x86-NOS-Interface#x86-nos-interface]]
+section for more about the `onie-boot-mode` command.  This is the same
+command used by legacy BIOS firmware systems.
 
+## Hardware Diagnostics Operating System (Optional)
+
+A hardware diagnostics operating system (HDOS) is treated much like a
+regular NOS.  The same concepts of creating partitions and updating
+UEFI boot variables apply to a HDOS.
+
+The primaary way HDOS installers differ from regular NOS installs is
+in the creation of the GPT partition.
+
+### HDOS Disk Partitioning
+
+A HDOS installer on a UEFI firmware machine must implement the
+following:
+
+- name the diagnostic GPT partition `<SOMETHING>-DIAG`. See the
+    [sgdisk](http://www.rodsbooks.com/gdisk/sgdisk.html) program and
+    the `--change-name` option for details. The `<SOMETHING>` can be
+    any string that makes sense for the hardware vendor.
+
+- set the GPT `system partition` attribute bit (bit 0). See the
+    [sgdisk](http://www.rodsbooks.com/gdisk/sgdisk.html) program and
+    the `--attributes` option.
+
+- when creating the file system on the diag partition set the file
+    system label to `<SOMETHING>-DIAG`, the same string as used for
+    the GPT partition label. See the
+    [mkfs.ext4](http://linux.die.net/man/8/mkfs.ext4) program and the
+    `-L` option as an example.
+
+The `-DIAG` suffix for the GPT partition name and the GPT `system
+partition` bit announces to ONIE and ONIE compliant NOS installers
+that the partitions are *precious* and should not be modified.
+
+The ONIE `uninstall` operation must *not* remove or modify partitions
+that meet the above requirements.
+
+An ONIE compliant NOS must *not* remove or modify partitions that meet
+the above requirements.
+
+### GRUB Considerations
+
+This section examines the responsibilities and operations of a ONIE
+compliant HDOS.  This is very similar to the e NOS installer
+operations discussed previously.
+
+A HDOS installer performs the following operations:
+
+1.  Creates a disk partition and file system as described in
+    [HDOS Disk Partitioning](#HDOS-Disk-Partitioning).  This partition
+    contains the HDOS runtime files.
+
+1.  Installs the HDOS files (kernels, initramfs, etc) into its
+    partition.
+
+1.  Installs a UEFI boot loader program into `/boot/efi/EFI/<HDOS>/<HDOS loader image>`
+
+1.  Creates a new UEFI `Boot####` entry for `/boot/efi/EFI/<HDOS>/<HDOS loader image>`
+
+1.  Add an ONIE chain load entry to the HDOS's GRUB menu
+
+As an example consider the case where the hardware manufacture
+installs the HDOS immediately after installing ONIE.
+
+The disk now looks like:
+
+    +========================+
+    |                        |
+    |  /dev/sda1 ESP         |  <-- EFI System Partition
+    |                        |
+    +========================+
+    |                        |
+    |  /dev/sda2 ONIE-BOOT   |  <-- ONIE partition.  Installed by ONIE.  Contains
+    |                        |      kernel and initramfs.
+    +========================+
+    |                        |
+    |                        |
+    /  /dev/sda3 HDOS-DIAG   /  <-- HDOS partition.  Contains kernel, initramfs,
+    |                        |      diagnostic programs and GRUB configuration.
+    |                        |
+    +========================+
+
+and the contents of `/boot/efi` looks something like:
+
+    /boot/efi                         <-- mount point
+    /boot/efi/EFI                     <-- required UEFI directory
+    /boot/efi/EFI/HDOS                <-- HDOS directory
+    /boot/efi/EFI/HDOS/grubx64.efi    <-- HDOS's GRUB UEFI Application
+    /boot/efi/EFI/onie                <-- ONIE OS directory
+    /boot/efi/EFI/onie/grubx64.efi    <-- ONIE's GRUB UEFI Application
+
+The UEFI BootOrder and BoorCurrent variables contain:
+
+    BootCurrent: 0003
+    BootOrder: 0003,0004,0000,0001,0002
+    Boot0000* EFI DVD/CDROM
+    Boot0001* EFI Network
+    Boot0002* EFI Internal Shell
+    Boot0003* ONIE: Open Network Install Environment
+    Boot0004* HDOS
+
+> **Note**
+>
+> The string 'HDOS', as used above in the ESP and BootOrder variable,
+> is only an example.  Any string is acceptable as long as the HDOS
+> disk partitioning requirements are met.
+
+An ONIE compliant HDOS *should* use the provided GRUB helper script,
+[`50_onie_grub`](https://github.com/opencomputeproject/onie/blob/master/installer/x86_64/grub.d/50_onie_grub),
+to create the appropriate ONIE GRUB chainload entry for the HDOS GRUB
+configuration.  This adds an "ONIE" GRUB menu entry to the HDOS GRUB
+menu *and* adds a "DIAG" GRUB menu to the ONIE GRUB menu.
+
+Following this the HDOS GRUB menu will look something like:
+
+       GNU GRUB  version 2.02~beta2+e4a1fe391
+
+    +-----------------------------------------------+
+    |*Hardware Vendor Diag                          | 
+    | ONIE                                          |
+    |                                               |
+    |                                               | 
+    +-----------------------------------------------+
+
+and the ONIE GRUB menu will look something like:
+
+        GNU GRUB  version 2.02~beta2+e4a1fe391
+
+    +---------------------------------------------+
+    |*ONIE: Install OS                            | 
+    | ONIE: Rescue                                |
+    | ONIE: Uninstall OS                          |
+    | ONIE: Update ONIE                           |
+    | ONIE: Embed ONIE                            |
+    | Hardware Vendor Diag                        |
+    |                                             |
+    +---------------------------------------------+
