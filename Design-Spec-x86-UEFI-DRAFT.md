@@ -11,6 +11,22 @@ Extensible Firmware Interface
 ([UEFI](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface))
 systems.
 
+## Acronyms
+
+| Term | Definition |
+|------|------------|
+| BIOS | Basic Input/Output System PC Firmware [more](http://en.wikipedia.org/wiki/BIOS) |
+| CSM  | UEFI Compatibility Support Module [more](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface#CSM_booting) |
+| ESP  | EFI System Partition [more](http://en.wikipedia.org/wiki/EFI_System_partition) |
+| FBM  | UEFI Firmware Boot Manager |
+| GRUB-x86\_64-efi | GRUB2 compiled for x86\_64 CPU with UEFI firmware |
+| GRUB-i386-pc | GRUB2 compiled for i386/x86_64 CPU with BIOS firmware |
+| HDOS | Hardware diagnostics operating system |
+| MBR  | Master Boot Record [more](http://en.wikipedia.org/wiki/Master_boot_record) |
+| NOS  | Network Operating System |
+| ONIE | Open Network Install Environment |
+| UEFI | Unified Extensible Firmware Interface [more](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface) |
+
 ## Overview
 
 Currently for x86, ONIE supports legacy
