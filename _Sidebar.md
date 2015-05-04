@@ -28,6 +28,7 @@
 * [[Testing and Certification|Testing-and-Certification]]
   * [[Testing Overview|Testing-Overview]]
   * [[Testing Using OCE|Testing-OCE]]
+  * [[NOS Validation|NOS-Validation]]
   * [[Certification Proceedure|Certification-Proceedure]]
 * [[For Developers|Developers]]
   * [[Building|Building-ONIE]]
