@@ -311,7 +311,7 @@ and the contents of `/boot/efi` looks like:
     /boot/efi/EFI/onie                <-- ONIE OS directory
     /boot/efi/EFI/onie/grubx64.efi    <-- ONIE's GRUB UEFI boot Application
 
-The UEFI `BootOrder` and `BoorCurrent` variables contain:
+The UEFI `BootOrder` and `BootCurrent` variables contain:
 
     BootCurrent: 0003
     BootOrder: 0003,0000,0001,0002
@@ -405,7 +405,7 @@ and the contents of `/boot/efi` looks something like:
     /boot/efi/EFI/onie                <-- ONIE OS directory
     /boot/efi/EFI/onie/grubx64.efi    <-- ONIE's GRUB UEFI Application
 
-The UEFI BootOrder and BoorCurrent variables contain:
+The UEFI BootOrder and BootCurrent variables contain:
 
     BootCurrent: 0004
     BootOrder: 0004,0003,0000,0001,0002
@@ -589,7 +589,7 @@ and the contents of `/boot/efi` looks something like:
     /boot/efi/EFI/onie                <-- ONIE OS directory
     /boot/efi/EFI/onie/grubx64.efi    <-- ONIE's GRUB UEFI Application
 
-The UEFI BootOrder and BoorCurrent variables contain:
+The UEFI BootOrder and BootCurrent variables contain:
 
     BootCurrent: 0003
     BootOrder: 0003,0004,0000,0001,0002
