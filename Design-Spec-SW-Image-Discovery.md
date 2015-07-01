@@ -352,7 +352,12 @@ conjunction with the default file names:
 | 66 | TFTP Server IP | `http://$tftp_server_ip/${onie_default_installer_names}` |
 | 54 | DHCP Server IP | `http://$dhcp_server_ip/${onie_default_installer_names}` |
 
-In addition, if the default ONIE server name `onie-server` is resolvable by DNS it too will be included in the search for the default installer file names for both `http` and `tftp` protocols.
+#### Default ONIE image server name `onie-server`
+
+If the default ONIE server name `onie-server` is resolvable by DNS it is included in the search for the default installer file names for both `http` and `tftp` protocols.  The following URLs are attempted:
+
+    http://onie-server/${onie_default_installer_names}
+    tftp://onie-server/${onie_default_installer_names}
 
 #### TFTP Waterfall
 
