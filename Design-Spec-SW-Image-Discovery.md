@@ -336,7 +336,7 @@ much time.
 
 To allow for flexibility in the administration of the DHCP server,
 ONIE can find an installer using partial DHCP information. ONIE uses a
-default sequence of URL paths and default file names in conjunction
+default sequence of URL paths and default installer file names in conjunction
 with partial DHCP information to find an installer.
 
 See [[Default File Name Search Order|Design-Spec-SW-Image-Discovery#default-file-name-search-order]] for more information on the default file names
@@ -351,6 +351,8 @@ conjunction with the default file names:
 | 72 | HTTP Server IP | `http://$http_server_ip/${onie_default_installer_names}` |
 | 66 | TFTP Server IP | `http://$tftp_server_ip/${onie_default_installer_names}` |
 | 54 | DHCP Server IP | `http://$dhcp_server_ip/${onie_default_installer_names}` |
+
+In addition, if the default ONIE server name `onie-server` is resolvable by DNS it too will be included in the search for the default installer file names for both `http` and `tftp` protocols.
 
 #### TFTP Waterfall
 
