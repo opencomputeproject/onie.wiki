@@ -43,3 +43,5 @@ The certification of ONIE (starting with 2014.08) has the following processes.
 * 2015.02
 
 Test cases 10, 11, 12, 46, 47, and 48 will be marked as **N/A** as those releases of ONIE contained a bug that prevents compliance.  ONIE release **2015.02.01** corrects this behavior.
+
+**NOTE**: Starting with ONIE Release **2015.08**, the following new tests were added for features #219 (using well known server name) and #222 (using IPv4 Link Local address RFC-3927): 80 to 109 (30 new tests).
