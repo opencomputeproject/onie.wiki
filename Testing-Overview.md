@@ -157,19 +157,19 @@ Prior to booting ONIE, ensure the ONIE image server has the DHCP server configur
 
 Configure DNS to serve the IP address of the ONIE image server for the name `onie-server`.  This server name is used for inexact URLs for both `http` and `tftp` protocols.  Attempt each protocol separately.
 
-**PASS Criteria: ONIE installs image using Inexact URLs for `http` and `tftp` from the server `onie-server` (2 tests in total). Tests XX and YY (TBD).**
+**PASS Criteria: ONIE installs image using Inexact URLs for `http` and `tftp` from the server `onie-server`. Tests 80 - 89.**
+
+### IPv4 Link Local Address ([RFC-3927](https://tools.ietf.org/html/rfc3927))
+
+Prior to booting ONIE, ensure the ONIE image server has a IPv4 link local address configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
+
+**PASS Criteria: ONIE installs image from IPv4 link local neighbor device using all options of the naming scheme. Tests 90 - 94.**
 
 ### IPv6 Neighbors
 
 Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
 
 **PASS Criteria: ONIE installs image from IPv6 neighbor device using all options of the naming scheme. Tests 28 - 32.**
-
-### IPv4 Link Local Address ([RFC-3927](https://tools.ietf.org/html/rfc3927))
-
-Prior to booting ONIE, ensure the ONIE image server has a IPv4 link local address configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
-
-**PASS Criteria: ONIE installs image from IPv4 link local neighbor device using all options of the naming scheme. 4 tests, test number TBD.**
 
 ### TFTP Waterfall
 Prior to booting ONIE, ensure the ONIE image server has the TFTP service enabled and configured.
@@ -220,6 +220,18 @@ Prior to booting ONIE, ensure the ONIE image server has the DHCP server configur
 Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured with four options (configured one at a time).  Please refer to [[Inexact URLs | Design-Spec-SW-Image-Discovery#partial-installer-urls]] based on DHCP responses for the four options.  All options except for the TFTP bootfile, will locate the image by conforming to the [[naming scheme | Design-Spec-SW-Updating-ONIE#specifying-the-updater-url]].
 
 **PASS Criteria: ONIE updates image using Inexact URLs from 4 DHCPv4 options (all 16 tests). Tests 48 - 63.**
+
+#### Inexact URLs based on default ONIE server name `onie-server`
+
+Configure DNS to serve the IP address of the ONIE image server for the name `onie-server`.  This server name is used for inexact URLs for both `http` and `tftp` protocols.  Attempt each protocol separately.
+
+**PASS Criteria: ONIE updates image using Inexact URLs for `http` and `tftp` from the server `onie-server`. Tests 95 - 104.**
+
+### IPv4 Link Local Address ([RFC-3927](https://tools.ietf.org/html/rfc3927))
+
+Prior to booting ONIE, ensure the ONIE image server has a IPv4 link local address configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
+
+**PASS Criteria: ONIE updates image from IPv4 link local neighbor device using all options of the naming scheme. Tests 105 - 109.**
 
 ### IPv6 Neighbors
 
