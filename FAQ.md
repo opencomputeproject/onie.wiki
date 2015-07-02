@@ -85,7 +85,7 @@ when no other address configuration mechanism works. This is usually
 *not* what you want and typically indicates your DHCP configuration is
 not quite right.
 
-See [[Ethernet Management Console Port Configuration|Design-Spec-SW-Image-Discovery#ethernet-management-console-port-configuration]] for details.
+See [[Ethernet Management Port Configuration|Design-Spec-SW-Image-Discovery#ethernet-management-port-configuration]] for details.
 
 ## Is there a virtual machine implementation?
 
