@@ -20,8 +20,8 @@ In order to perform NOS validation against an ONIE device, the following is requ
 
 ### Recommended Environment - Linux
 * Latest Linux distribution (e.g. Debian) with IPv6 enabled
-* [OCE](https://github.com/opencomputeproject/onie/blob/master/contrib/autobuild/README.md) properly installed and configured
-   * In particular [test-onie.py](https://github.com/opencomputeproject/onie/blob/master/contrib/autobuild/README.md#testing-onie) and [test-nos.sh](https://github.com/opencomputeproject/onie/blob/master/contrib/autobuild/README.md#testing-a-nos)
+* [OCE](https://github.com/opencomputeproject/onie/blob/master/contrib/oce/README.md) properly installed and configured
+   * In particular [test-onie.py](https://github.com/opencomputeproject/onie/blob/master/contrib/oce/README.md#testing-onie) and [test-nos.sh](https://github.com/opencomputeproject/onie/blob/master/contrib/oce/README.md#testing-a-nos)
 * screen(1) or minicom(1)
    * 115200 baud 8N1, no flow control (unless otherwise specified by DUT)
    * Logging enabled
@@ -31,8 +31,8 @@ In order to perform NOS validation against an ONIE device, the following is requ
 * PuTTY or Tera Term
    * 115200 baud 8N1, no flow control (unless otherwise specified by DUT)
    * Logging enabled
-* [OCE](https://github.com/opencomputeproject/onie/blob/master/contrib/autobuild/README.md) properly installed and configured
-   * In particular [test-onie.py](https://github.com/opencomputeproject/onie/blob/master/contrib/autobuild/README.md#testing-onie) and [test-nos.sh](https://github.com/opencomputeproject/onie/blob/master/contrib/autobuild/README.md#testing-a-nos)
+* [OCE](https://github.com/opencomputeproject/onie/blob/master/contrib/oce/README.md) properly installed and configured
+   * In particular [test-onie.py](https://github.com/opencomputeproject/onie/blob/master/contrib/oce/README.md#testing-onie) and [test-nos.sh](https://github.com/opencomputeproject/onie/blob/master/contrib/oce/README.md#testing-a-nos)
 
 ## Objectives
 This program is to ensure a NUT on a given DUT adheres to the software contract provided by ONIE to the NOS.  In short, the NOS *shall* obey the contract which includes:
