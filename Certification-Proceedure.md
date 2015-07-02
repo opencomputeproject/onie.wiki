@@ -18,7 +18,7 @@ The certification of ONIE (starting with 2014.08) has the following processes.
 * ONIE source code for the device is open available
    * preferably in the main ONIE repository on [GitHub](https://github.com/opencomputeproject/onie)
 * Ensure all other requirements are met as described in the [HW requirements](Design-Spec-HW-Requirements) (i.e. asset tracking labels and Quick Start Guide)
-* It might be a good idea to use [ONIE Compliance Environment (OCE)](https://github.com/opencomputeproject/onie/tree/master/contrib/autobuild) and ensure all tests are passing.  This is the same tool the OCP lab will be using.
+* It might be a good idea to use [ONIE Compliance Environment (OCE)](https://github.com/opencomputeproject/onie/tree/master/contrib/oce) and ensure all tests are passing.  This is the same tool the OCP lab will be using.
 
 ### Logistics
 **NOTE: If you have not met the Prerequisites, do not proceed with the following until it has all been met.  No exceptions will be made.**
