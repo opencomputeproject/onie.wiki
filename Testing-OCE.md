@@ -98,4 +98,4 @@ Now let's enter the virtual environment and install our dependencies
 
 Now you are ready to run ```test-onie.py```.
 
-Please refer to [OCE's README](https://github.com/opencomputeproject/onie/blob/master/contrib/autobuild/README.md) for more information on running specific test cases.
+Please refer to [OCE's README](https://github.com/opencomputeproject/onie/blob/master/contrib/oce/README.md) for more information on running specific test cases.
