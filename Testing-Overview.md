@@ -165,6 +165,12 @@ Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and runn
 
 **PASS Criteria: ONIE installs image from IPv6 neighbor device using all options of the naming scheme. Tests 28 - 32.**
 
+### IPv4 Link Local Address ([RFC-3927](https://tools.ietf.org/html/rfc3927))
+
+Prior to booting ONIE, ensure the ONIE image server has a IPv4 link local address configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
+
+**PASS Criteria: ONIE installs image from IPv4 link local neighbor device using all options of the naming scheme. 4 tests, test number TBD.**
+
 ### TFTP Waterfall
 Prior to booting ONIE, ensure the ONIE image server has the TFTP service enabled and configured.
 
