@@ -13,7 +13,7 @@
   * [Default File Name Search Order](#default-file-name-search-order)
   * [Static Configuration Method](#static-configuration-method)
   * [Local File System Method](#local-file-system-method)
-  * [Ethernet Management Console Port Configuration](#ethernet-management-console-port-configuration)
+  * [Ethernet Management Port Configuration](#ethernet-management-port-configuration)
   * [DHCP Requests and Responses](#dhcp-requests-and-responses)
     * [Vendor Class Identifier -- Option 60](#vendor-class-identifier----option-60)
     * [User Class -- Option 77](#user-class----option-77)
@@ -179,7 +179,7 @@ proceeds as follows:
     }
 ```
 
-### Ethernet Management Console Port Configuration
+### Ethernet Management Port Configuration
 
 In order to perform network based image discovery the Ethernet
 management console must first be configured. The following
