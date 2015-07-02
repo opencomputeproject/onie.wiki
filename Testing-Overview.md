@@ -153,7 +153,7 @@ Prior to booting ONIE, ensure the ONIE image server has the DHCP server configur
 
 **PASS Criteria: ONIE installs image using Inexact URLs from 4 DHCPv4 options (all 16 tests). Tests 12 - 27.**
 
-#### Inexact URLs based on default ONIE server name `onie-server`
+### Inexact URLs based on default ONIE server name `onie-server`
 
 Configure DNS to serve the IP address of the ONIE image server for the name `onie-server`.  This server name is used for inexact URLs for both `http` and `tftp` protocols.  Attempt each protocol separately.
 
@@ -221,7 +221,7 @@ Prior to booting ONIE, ensure the ONIE image server has the DHCP server configur
 
 **PASS Criteria: ONIE updates image using Inexact URLs from 4 DHCPv4 options (all 16 tests). Tests 48 - 63.**
 
-#### Inexact URLs based on default ONIE server name `onie-server`
+### Inexact URLs based on default ONIE server name `onie-server`
 
 Configure DNS to serve the IP address of the ONIE image server for the name `onie-server`.  This server name is used for inexact URLs for both `http` and `tftp` protocols.  Attempt each protocol separately.
 
