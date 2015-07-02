@@ -13,6 +13,7 @@
   * [Definition of the TlvInfo EEPROM Format](#definition-of-the-tlvinfo-eeprom-format)
   * [Type Code Values](#type-code-values)
   * [Note about MAC Addresses](#note-about-mac-addresses)
+* [Serial Console Default Baud Rate](#serial-console-default-baud-rate)
 * [Hardware Face Plate and FRU Numbering](#hardware-face-plate-and-fru-numbering)
 * [Hardware Documentation](#hardware-documentation)
 * [Asset Tracking and Labeling](#asset-tracking-and-labeling)
@@ -170,6 +171,14 @@ To encode that in the EEPROM, set TLV code 0x2A (Num MACs) to 73.
 
 Maintenance of this EEPROM format specification and allocation of the
 TLV type codes is handled by the [ONIE Project](http://www.onie.org/).
+
+## Serial Console Default Baud Rate
+
+The default serial console baud rate is 115200.  The end customer is free to
+change this if necessary.
+
+Out of the factory the default serial console baud rate is expected to be
+115200.
 
 ## Hardware Face Plate and FRU Numbering
 
