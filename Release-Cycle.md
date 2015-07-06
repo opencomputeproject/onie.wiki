@@ -52,6 +52,6 @@ without any formal commitment.
 
 | Version | Merge Window Closes | Approx. Release Date |
 |---------|---------------------|----------------------|
-| v2014.11 | Wed, Oct 15, 2014 | Wed, Nov 12, 2014 |
-| v2015.02 | Wed, Jan 14, 2015 | Wed, Feb 11, 2015 |
 | v2015.05 | Wed, Apr 15, 2015 | Wed, May 13, 2015 |
+| v2015.08 | Wed, July 22, 2015 | Wed, August 19, 2015 |
+| v2015.11 | Wed, Nov 21, 2015 | Wed, Nov 18, 2015 |
