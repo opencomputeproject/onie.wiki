@@ -34,8 +34,9 @@ To prepare a new build machine for compiling, ONIE must first install
 a number of standard development packages.
 
 For a [Debian-based system](http://www.debian.org/), a Makefile target
-exists that installs the required packages on your build machine. This
-target requires the use of `sudo(8)`, since package installation
+exists that installs the required packages on your build machine.  The 
+ONIE project will maintain this target for the current stable version of
+Debian.  This target requires the use of `sudo(8)`, since package installation
 requires root privileges:
 
     $ cd build-config
