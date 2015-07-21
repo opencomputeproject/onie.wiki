@@ -48,6 +48,14 @@ For a different Linux distribution, look at the Makefile and the
 `$(DEBIAN_BUILD_HOST_PACKAGES)` variable. Then install packages for
 your distribution that provide the same tools.
 
+### Preparing a New Build User Account
+
+The user account for compiling ONIE must have `/sbin` and `/usr/sbin`
+in the `$PATH` environment variable.  As an example, when using the
+`bash` shell add the following near the end of `$HOME/.bashrc`:
+
+    export PATH="/sbin:/usr/sbin:$PATH"
+
 ### Cross-Compiler Toolchain
 
 The ONIE build process generates and uses a cross-compiling toolchain
