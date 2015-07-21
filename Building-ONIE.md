@@ -9,7 +9,7 @@
 * [Build Instructions](#build-instructions)
   * [Machine Definition Files](#machine-definition-files)
   * [Preparing a New Build Machine](#preparing-a-new-build-machine)
-  * [Preparing a New Build User](#preparing-a-new-build-user)
+  * [Preparing a New Build User Account](#preparing-a-new-build-user-account)
   * [Cross-Compiler Toolchain](#cross-compiler-toolchain)
   * [Cross-Compiling ONIE](#cross-compiling-onie)
   * [Installing the ONIE Binary](#installing-the-onie-binary)
