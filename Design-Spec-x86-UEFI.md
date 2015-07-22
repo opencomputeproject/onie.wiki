@@ -5,7 +5,7 @@
 
 ## Table of Contents
 
-* [ONIE UEFI Support (DRAFT)](#onie-uefi-support-draft)
+* [UEFI Firmware Support](#uefi-firmware-support)
 * [Acronyms](#acronyms)
 * [Overview](#overview)
 * [ONIE Requirements](#onie-requirements)
@@ -30,11 +30,11 @@
   * [GRUB Considerations](#grub-considerations)
 * [UEFI References](#uefi-references)
 
-## ONIE UEFI Support (DRAFT)
+## UEFI Firmware Support
 
-This is a draft design specification defining how the Open Network
-Install Environment (ONIE) integrates with x86 based Unified
-Extensible Firmware Interface
+This design specification defines how the Open Network Install
+Environment (ONIE) integrates with x86 based Unified Extensible
+Firmware Interface
 ([UEFI](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface))
 systems.
 
@@ -57,17 +57,18 @@ systems.
 
 ## Overview
 
-Currently for x86, ONIE supports legacy
+ONIE added support for UEFI in the 2015.08 release.  Previously for
+x86, ONIE only supported legacy
 [BIOS](http://en.wikipedia.org/wiki/BIOS) firmware or a UEFI system
 running in BIOS legacy mode, sometimes called "Compatibility Support
 Module"
 [CSM](http://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface#CSM_booting).
-While this works, the mechanics of booting from NOS to ONIE and back
+
+While this worked, the mechanics of booting from NOS to ONIE and back
 again is non-trivial and prone to implementation errors.
 
-The goal is to add UEFI firmware support to ONIE.  Supporting UEFI
-simplifies a number of ONIE design points on x86 platforms.  Among the
-benefits:
+UEFI simplifies a number of ONIE design points on x86 platforms.
+Among the benefits:
 
 * UEFI is now a standard for x86 servers.  Requiring ONIE compatible
   systems to support a specific UEFI version, is a very specific

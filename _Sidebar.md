@@ -20,6 +20,7 @@
     * [[NOS Interface|Design-Spec-PowerPC-NOS-Interface]]
   * [[x86 CPU Architecture Design|Design-Spec-x86]]
     * [[HW Requirements|Design-Spec-x86-HW-Requirements]]
+    * [[UEFI Firmware Support|Design-Spec-x86-UEFI]]
     * [[Boot Loader|Design-Spec-x86-Boot-Loader]]
     * [[Linux Kernel|Design-Spec-x86-Linux-Kernel]]
     * [[NOS Interface|Design-Spec-x86-NOS-Interface]]
