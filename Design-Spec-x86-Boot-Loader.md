@@ -6,24 +6,31 @@
 
 ## Table of Contents
 
-* [x86 Boot Loader (GRUB2)](#x86-boot-loader-grub2)
+* [Leagcy BIOS x86 Boot Loader (GRUB2)](#leagcy-bios-x86-boot-loader-grub2)
 * [Disk Partition Layout](#disk-partition-layout)
   * [Disk Partition Type](#disk-partition-type)
   * [Initial ONIE Install (embed)](#initial-onie-install-embed)
   * [After a NOS Installer Runs](#after-a-nos-installer-runs)
   * [Chainloading and Selecting ONIE Mode](#chainloading-and-selecting-onie-mode)
 
-## x86 Boot Loader (GRUB2)
+## Leagcy BIOS x86 Boot Loader (GRUB2)
 
-On x86, ONIE uses [GRUB2](http://www.gnu.org/software/grub/) as the
-boot loader. This section describes how ONIE uses GRUB and how the
-disk is partitioned.
+This section describes how ONIE on legacy BIOS firmware platforms uses
+GRUB2 and how the disk is partitioned.
 
 > **Note**
 >
-> At a high level, the philosophy is that the NOS **owns** the boot
-> loader and the NOS **must** install its own GRUB (or some other boot
-> loader) itself.
+> For UEFI firmware systems see
+> [[UEFI Firmware Support|Design-Spec-x86-UEFI]]
+
+On x86 with legacy BIOS firmware, ONIE uses
+[GRUB2](http://www.gnu.org/software/grub/) as the boot loader.
+
+> **Note**
+>
+> For legacy BIOS systems, the philosophy is that the NOS **owns** the
+> boot loader and the NOS **must** install its own GRUB (or some other
+> boot loader) itself.
 
 The ONIE kernel and `initramfs` reside in a single, self-contained
 partition. The installed NOS controls how it manages the MBR and GRUB.
