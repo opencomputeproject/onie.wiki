@@ -21,7 +21,7 @@ GRUB2 and how the disk is partitioned.
 > **Note**
 >
 > For UEFI firmware systems see
-> [[UEFI Firmware Support|Design-Spec-x86-UEFI]]
+> [[UEFI Firmware Support|Design-Spec-x86-UEFI]].
 
 On x86 with legacy BIOS firmware, ONIE uses
 [GRUB2](http://www.gnu.org/software/grub/) as the boot loader.
