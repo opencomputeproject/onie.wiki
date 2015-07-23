@@ -319,9 +319,7 @@ the next ONIE-update sequence.
 It is an error to attempt to add an already existing firmware update
 package.
 
-```
-remove <package name>
-```
+##### remove <package name>
 
 The `remove` command takes a required ONIE firmware update package
 name argument.  The package name refers to a previously staged
@@ -334,17 +332,13 @@ results.
 For a list of pending firmware updates use the 'show-pending' command
 described below.
 
-```
-purge
-```
+##### purge
 
 The `purge` command removes *all* pending firmware update packages and
 associated state.  Think of this as `rm *` for all firmware update
 packages and associated state.
 
-```
-show-pending [name]
-```
+##### show-pending [name]
 
 The `show-pending` command takes an optional firmware update `[name]`.
 
@@ -356,10 +350,7 @@ Install attempt state includes any previous install failure attempts.
 If `[name]` is specified the `show-pending` command dumps all
 available information about the firmware update package.
 
-
-```
-show-results [name]
-```
+##### show-results [name]
 
 The `show-results` command takes an optional firmware update `[name]`.
 
@@ -369,18 +360,14 @@ available result files.
 If firmware update `[name]` is specified the command output all
 available result information for the firmware update.
 
-```
-show [name] -- this is the default command
-```
+##### show [name] -- this is the default command
 
 The `show` command takes an optional firmware update `[name]`.
 
 This command combines the output of the `show-pending` and
 `show-results` command.
 
-```
-show-log
-```
+##### show-log
 
 The `show-log` command dumps the entire contents of the ONIE firmware
 update log to stdout.
