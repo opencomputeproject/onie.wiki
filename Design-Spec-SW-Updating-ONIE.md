@@ -84,7 +84,7 @@ The ONIE update image adheres to the following format:
 - The image must contain the string `ONIE-UPDATER-COOKIE`, which
   identifies the image as an ONIE updater image.
 
-The image is itself executable and supports a number of command line
+The image itself is executable and supports a number of command line
 options:
 
 	-h
