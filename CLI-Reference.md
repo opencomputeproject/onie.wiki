@@ -15,6 +15,7 @@
 * [Deprecated Commands](#deprecated-commands)
 * [x86 Architecture Specific Commands](#x86-architecture-specific-commands)
   * [onie-boot-mode](#onie-boot-mode)
+  * [onie-fwpkg](#onie-fwpkg)
 
 ## Command Line Reference
 
@@ -307,9 +308,7 @@ Option | Description
 This tool accepts one of the following commands. If no command is
 specified the default command is `show-pending`.
 
-```
-add <file name>
-```
+##### `add <file name>`
 
 The `add` command takes a required file name argument.  The file name
 must specify a valid ONIE firmware update package.
