@@ -93,7 +93,7 @@ some general comments regarding patch submission:
     >
     > Please do not create pull requests using your master branch. You should create a topic branch and make a pull request from that branch.
     >
-    > This is described here: [Creating a Pull Request](https://help.github.com/articles/creating-a-pull-request/).
+    > This is described here: [Creating a Pull Request](https://help.github.com/articles/creating-a-pull-request/) and [Using Pull Requests](https://help.github.com/articles/using-pull-requests/).
     >
     > As it says in the article "These changes are proposed in a branch, which ensures that the master branch is kept clean and tidy."
 
