@@ -159,8 +159,37 @@ names.
 This method is intended for the case where the NOS installer is
 available on a USB memory stick plugged into the front panel.
 
-The supported Linux file system types for the local storage are `vfat`
-(common on commercially availabe USB sticks) and `ext2`.
+Two file system types are supported, the popular `vFAT` partition type
+(common on commercially availabe USB sticks) and Linux's `ext2`.
+
+>  *Note**
+>  OSX's Disk Utility by default will write out an unsupported partition type.
+>  Please use the `diskutil` command line tool for formatting:
+>
+>  ```bash
+>  # Find USB drive
+>
+>  % diskutil list
+>  /dev/disk2
+>     #:                       TYPE NAME                    SIZE       IDENTIFIER
+>     0:     FDisk_partition_scheme                        *8.1 GB     disk2
+>     1:               Windows_NTFS ONIE                    8.1 GB     disk2s1
+>
+>  # Write out correctly label (wipes all data on drive)
+>
+>  % sudo diskutil eraseDisk FAT32 ONIE MBRFormat /dev/disk2
+>  Started erase on disk2
+>  Unmounting disk
+>  Creating the partition map
+>  Waiting for the disks to reappear
+>  Formatting disk2s1 as MS-DOS (FAT32) with name ONIE
+>  512 bytes per physical sector
+>  /dev/rdisk2s1: 15697944 sectors in 1962243 FAT32 clusters (4096 bytes/cluster)
+>  bps=512 spc=8 res=32 nft=2 mid=0xf8 spt=32 hds=255 hid=2 drv=0x80 bsec=15728638 bspf=15331 rdcl=2 infs=1 bkbs=6
+>  Mounting disk
+>  Finished erase on disk2
+>
+>  ```
 
 The general algorithm for locating the installer on local storage
 proceeds as follows:
