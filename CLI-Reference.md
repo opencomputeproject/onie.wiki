@@ -279,9 +279,9 @@ For the `-o` option the available ONIE mode settings are:
 -   embed -- ONIE self update mode and embed ONIE
 -   none -- Use system default boot mode
 
-### onie-fwpkg [Available with 2015.08 release and beyond]
+### onie-fwpkg
 
-#### SYNOPSIS
+#### SYNOPSIS [Available with 2015.08 release and beyond]
 
 ```
 onie-fwpkg [-hvqf] add <package file_name> | remove <package_name> |
