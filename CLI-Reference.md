@@ -281,7 +281,11 @@ For the `-o` option the available ONIE mode settings are:
 
 ### onie-fwpkg
 
-#### SYNOPSIS [Available with 2015.08 release and beyond]
+#### Availability
+
+This command is available in the 2015.08 release and beyond.
+
+#### SYNOPSIS
 
 ```
 onie-fwpkg [-hvqf] add <package file_name> | remove <package_name> |
