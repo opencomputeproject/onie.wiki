@@ -27,7 +27,7 @@ additional hardware requirements.
 
 > ONIE has no specific CPU architecture requirements -- it is Linux.
 >
-> Currently ONIE supports x86 and PowerPC CPU architectures.
+> Currently ONIE supports x86, PowerPC and 32-bit ARM CPU architectures.
 
 This section lists the switch hardware requirements for an
 ONIE-compatible switching platform.
@@ -39,13 +39,23 @@ For CPU architecture specific details see these sections:
 
 ## Board EEPROM Information Format
 
-Each ONIE system must include an EEPROM which contains various system
-parameters assigned by the manufacturer. This EEPROM includes
-information such as the MAC address(es) allocated to the system, the
-serial number, the date of manufacturer, etc. The name of the EEPROM
-format specified here is `TlvInfo`, because the information contained
-in the EEPROM is found in TLVs, or **T**ype **L**ength and **V**alue
-fields.
+Each ONIE system must include non-volatile storage which contains
+vital product data assigned by the manufacturer.  The
+non-volatile storage could take the form of an EEPROM, a
+NOR-flash sector, a NAND-flash sector or any other non-volatile
+storage medium.
+
+> **Note**
+
+> In this document the term `EEPROM` is used to refer to the
+> non-volatile storage medium, but it could be any non-volatile
+> storage.
+
+This EEPROM includes information such as the MAC address(es)
+allocated to the system, the serial number, the date of
+manufacturer, etc. The name of the EEPROM format specified here
+is `TlvInfo`, because the information contained in the EEPROM is
+found in TLVs, or **T**ype **L**ength and **V**alue fields.
 
 ### Definition of the TlvInfo EEPROM Format
 
