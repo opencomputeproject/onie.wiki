@@ -38,6 +38,7 @@ definitions:
 
 - arch -- The CPU architecture. The currently supported architectures
     are:
+    - arm
     - powerpc
     - x86\_64
 - machine -- A string of the form `<VENDOR>_<MODEL>`.
