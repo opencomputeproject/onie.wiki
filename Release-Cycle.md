@@ -41,9 +41,9 @@ Examples:
 
 | Version  | Comments |
 |----------|----------|
-| ONIE 2013.11-rc1 | Release candidate 1 for November 2013 |
-| ONIE 2013.11      | Stable Release for November 2013 |
-| ONIE 2013.11.01  | Bug fix release 01 for November 2013 |
+| 2013.11-rc1 | Release candidate 1 for November 2013 |
+| 2013.11      | Stable Release for November 2013 |
+| 2013.11.01  | Bug fix release 01 for November 2013 |
 
 ## Future Releases
 
