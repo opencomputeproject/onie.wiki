@@ -54,4 +54,4 @@ without any formal commitment.
 |---------|---------------------|----------------------|
 | v2015.05 | Wed, Apr 15, 2015 | Wed, May 13, 2015 |
 | v2015.08 | Wed, July 22, 2015 | Wed, August 19, 2015 |
-| v2015.11 | Wed, Nov 21, 2015 | Wed, Nov 18, 2015 |
+| v2015.11 | Wed, Oct 21, 2015 | Wed, Nov 18, 2015 |
