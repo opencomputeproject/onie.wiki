@@ -24,10 +24,10 @@
 
 In order to compile ONIE for a particular platform, you need the
 platform's machine definition, located in
-`$ONIE_ROOT/machine/<platform>`.
+`$ONIE_ROOT/machine/<vendor>/<vendor>_<model>`.
 
-See the INSTALL file in `machine/<platform>` for additional information
-about a particular platform.
+See the INSTALL file in `machine/<vendor>/<vendor>_<model>` for
+additional information about a particular platform.
 
 ### Preparing a New Build Machine
 
@@ -77,11 +77,11 @@ Also see the FAQ entry about [[caching downloaded packages|FAQ#can-i-set-up-a-lo
 ### Cross-Compiling ONIE
 
 To compile ONIE, first change directories to `build-config` and then
-type `make MACHINE=<platform> all`, specifying the target machine. For
-example:
+type `make MACHINEROOT=../machine/<vendor> MACHINE=<vendor>_<model>
+all`, specifying the target machine. For example:
 
     $ cd build-config
-    $ make -j4 MACHINE=<platform> all
+    $ make -j4 MACHINEROOT=../machine/<vendor> MACHINE=<vendor>_<model> all
 
 When complete, the following ONIE binaries are created in the
 `build/images` directory:
@@ -172,22 +172,24 @@ The ONIE source code layout is as follows:
 The `machine` directory layout is as follows:
 
     onie/machine
-    └── <platform>
-        ├── demo
-        │   └── platform.conf
-        ├── INSTALL
-        ├── kernel
-        │   ├── config
-        │   ├── platform-<platform>.patch
-        │   └── series
-        ├── machine.make
-        ├── onie-rom.conf
-        └── u-boot
-            ├── platform-<platform>.patch
-            └── series
+    └── <vendor>
+        ├── <vendor>_<model>
+            ├── demo
+            │   └── platform.conf
+            ├── INSTALL
+            ├── kernel
+            │   ├── config
+            │   ├── platform-<platform>.patch
+            │   └── series
+            ├── machine.make
+            ├── onie-rom.conf
+            └── u-boot
+                ├── platform-<platform>.patch
+                └── series
 
-This directory contains all the files necessary to build ONIE for the
-Freescale P2020RBD-PCA reference platform.
+The machine/fsl/fsl_p2020rbdpca directory contains all the files
+necessary to build ONIE for the Freescale P2020RBD-PCA reference
+platform.
 
 | File                               | Purpose                                                      |
 |------------------------------------|--------------------------------------------------------------|
