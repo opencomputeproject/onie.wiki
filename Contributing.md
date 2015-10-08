@@ -193,7 +193,7 @@ controller configuration, NOR flash layout, etc.
 The machine-specific patch for the Freescale P2020RDB-PCA evaluation
 board is here:
 
-    build-04:~/onie$ ls -l machine/fsl_p2020rdbpca/u-boot/
+    build-04:~/onie$ ls -l machine/fsl/fsl_p2020rdbpca/u-boot/
     total 4
     -rw-r--r-- 1 build build 3157 Feb 14 17:50 platform-fsl-p2020rdb-pca.patch
     -rw-r--r-- 1 build build   32 Feb 14 17:50 series
@@ -212,7 +212,7 @@ details) the `u-boot-patch` target does the following:
 
 You can try this out yourself, like this:
 
-    build-04:~/onie/build-config$ make MACHINE=fsl_p2020rdbpca u-boot-patch
+    build-04:~/onie/build-config$ make MACHINEROOT=../machine/fsl MACHINE=fsl_p2020rdbpca u-boot-patch
     ==== Extracting upstream U-Boot ====
     ==== Patching u-boot ====
     Initialized empty Git repository in /mnt/behemoth1/home/curt/onie-cn/onie/build/fsl_p2020rdbpca-r0/u-boot/u-boot-2013.01.01/.git/
@@ -320,12 +320,12 @@ Now the `stg status` command will show no changes:
     build-04:~/onie/build/fsl_p2020rdbpca-r0/u-boot/u-boot-2013.01.01$ stg status
 
 Next we want to "export" the `platform-fsl-p2020rdb-pca.patch` back
-out to the `onie/machine/fsl_p2020rdbpca/u-boot directory`, by way of
+out to the `onie/machine/fsl/fsl_p2020rdbpca/u-boot directory`, by way of
 a temp directory, like this:
 
     build-04:~/onie/build/fsl_p2020rdbpca-r0/u-boot/u-boot-2013.01.01$ stg export -d /tmp
     Checking for changes in the working directory ... done
-    build-04:~/onie/build/fsl_p2020rdbpca-r0/u-boot/u-boot-2013.01.01$ cp /tmp/platform-fsl-p2020rdb-pca.patch ../../../../machine/fsl_p2020rdbpca/u-boot
+    build-04:~/onie/build/fsl_p2020rdbpca-r0/u-boot/u-boot-2013.01.01$ cp /tmp/platform-fsl-p2020rdb-pca.patch ../../../../machine/fsl/fsl_p2020rdbpca/u-boot
 
 ### Wrapping Up
 
@@ -341,15 +341,15 @@ top level `onie` directory and check the output of `git status` and
     #   (use "git add <file>..." to update what will be committed)
     #   (use "git checkout -- <file>..." to discard changes in working directory)
     #
-    #       modified:   machine/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch
+    #       modified:   machine/fsl/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch
     #
     no changes added to commit (use "git add" and/or "git commit -a")
 
     build-04:~/onie$ git diff
-    diff --git a/machine/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch b/machine/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patc
+    diff --git a/machine/fsl/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch b/machine/fsl/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patc
     index 11e1e2d..c0a1dcf 100644
-    --- a/machine/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch
-    +++ b/machine/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch
+    --- a/machine/fsl/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch
+    +++ b/machine/fsl/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch
     @@ -15,9 +15,18 @@ index e4b0d44..f389720 100644
       P2020RDB-PC_36BIT_NAND       powerpc     mpc85xx     p1_p2_rdb_pc        freescale      -           p1_p2_rdb_pc:P2020RDB,36BIT,NAND
       P2020RDB-PC_36BIT_SDCARD     powerpc     mpc85xx     p1_p2_rdb_pc        freescale      -           p1_p2_rdb_pc:P2020RDB,36BIT,SDCARD
@@ -372,7 +372,7 @@ top level `onie` directory and check the output of `git status` and
       #define CONFIG_BOOTCOMMAND    CONFIG_HDBOOT
 
 The modified
-`machine/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch` is
+`machine/fsl/fsl_p2020rdbpca/u-boot/platform-fsl-p2020rdb-pca.patch` is
 what you would commit to your local git repo.
 
 Commit these changes to your local git tree. This is local, not going
