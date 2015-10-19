@@ -13,11 +13,12 @@
     of normally 8 weeks.
 - While this merge window is open, new features can be added to the
     ONIE source tree.
-- After the merge window closes, no new features may be added. This
-    allows for a release candidate phase which is intended to fix bugs
+- After the merge window closes, no new features may be added.
+- After the merge window closes, new hardware platforms may be added that do not change the core ONIE code.
+- This allows for a release candidate phase which is intended to fix bugs
     and regressions. During this stabilization period, only patches
     that contain bug fixes get applied.
-- After the merge window, the release cycle allows for about 4 weeks
+- After the merge window closes, the release cycle allows for about 4 weeks
     of testing before generating the next release.
 
 > **Note**
