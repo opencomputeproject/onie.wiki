@@ -67,7 +67,7 @@ Copy the installer file to the root of the USB thumb drive like this:
 
     linux:~$ sudo mkdir /mnt/usb
     linux:~$ sudo mount /dev/sdd1 /mnt/usb
-    linux:~$ sudo cp ACME_XYZ1234_PowerPC_Installer.bin /mnt/usb
+    linux:~$ sudo cp ACME_XYZ1234_PowerPC_Installer.bin /mnt/usb/onie-installer
     linux:~$ sudo umount /mnt/usb
 
 Now remove the USB drive from your computer and insert it into the USB
