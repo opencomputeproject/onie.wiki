@@ -77,8 +77,8 @@ some general comments regarding patch submission:
   1.  How you tested the patch.
 
 1.  To upstream patches please use GitHub
-    [git pull requests](https://help.github.com/articles/using-pull-requests)
-    for upstreaming your patches. The ONIE project is following the
+    [git pull requests](https://help.github.com/articles/using-pull-requests).
+    The ONIE project is following the
     *fork and pull* model.
 
     > **Note**
