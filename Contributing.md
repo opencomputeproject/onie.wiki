@@ -66,6 +66,7 @@ some general comments regarding patch submission:
 
 1.  Each patch should only contain *one* logical change. A patch
     should not contain multiple, unrelated changes.
+1.  Each patch must apply cleanly to the master branch.
 1.  Each patch must have the following:
   1.  The author must be a real person with a valid email address. No
       anonymous github user IDs.
@@ -75,15 +76,7 @@ some general comments regarding patch submission:
   1.  What problem the patch solves (why do we need the patch).
   1.  How you tested the patch.
 
-1.  To upstream patches, send patches to the mailing list using the
-    output of
-    [git format-patch](https://www.kernel.org/pub/software/scm/git/docs/git-format-patch.html). This
-    ensures the patch is appropriately attributed to you.
-  1.  Follow these guidelines: https://www.kernel.org/doc/Documentation/email-clients.txt
-  1.  Using `git send-email` is *strongly* recommended to avoid encoding problems
-  1.  Inline text patches are preferred as we can comment directly in email replies (avoid attachments)
-  1.  Attachments of types other than `text/plain` will not be accepted.
-1.  Alternatively you can use GitHub
+1.  To upstream patches please use GitHub
     [git pull requests](https://help.github.com/articles/using-pull-requests)
     for upstreaming your patches. The ONIE project is following the
     *fork and pull* model.
@@ -97,6 +90,15 @@ some general comments regarding patch submission:
     > This is described here: [Creating a Pull Request](https://help.github.com/articles/creating-a-pull-request/) and [Using Pull Requests](https://help.github.com/articles/using-pull-requests/).
     >
     > As it says in the article "These changes are proposed in a branch, which ensures that the master branch is kept clean and tidy."
+
+1.  Alternatively to upstream patches, send patches to the mailing list using the
+    output of
+    [git format-patch](https://www.kernel.org/pub/software/scm/git/docs/git-format-patch.html). This
+    ensures the patch is appropriately attributed to you.
+  1.  Follow these guidelines: https://www.kernel.org/doc/Documentation/email-clients.txt
+  1.  Using `git send-email` is *strongly* recommended to avoid encoding problems
+  1.  Inline text patches are preferred as we can comment directly in email replies (avoid attachments)
+  1.  Attachments of types other than `text/plain` will not be accepted.
 
 Pull requests can be easier to use then sending patches via email, as
 some email client mangle patch attachments.
