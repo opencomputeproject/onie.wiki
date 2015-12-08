@@ -40,7 +40,8 @@ written below, you could replace the word "ONIE" with "Linux kernel".
     vendor for example), called a "contributor". They open a
     discussion around their problem on the mailing list.
 1.  Next the contributor makes a patch and sends it to the mailing
-    list, including a maintainer.
+    list, including a maintainer.  That patch *must* apply cleanly
+    to the master branch.
 1.  The maintainer, mailing list and contributor kick the patch
     around, look it over, make some changes, goes through some
     revisions.
