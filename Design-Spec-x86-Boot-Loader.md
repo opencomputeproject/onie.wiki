@@ -1,5 +1,5 @@
 <!---
-   Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2014 Pete Bratach <pete@cumulusnetworks.com>
    Copyright (C) 2016 david_yang <david_yang@accton.com>
    SPDX-License-Identifier:     GPL-2.0
@@ -13,7 +13,7 @@
   * [Initial ONIE Install (embed)](#initial-onie-install-embed)
   * [After a NOS Installer Runs](#after-a-nos-installer-runs)
   * [Chainloading and Selecting ONIE Mode](#chainloading-and-selecting-onie-mode)
-* [u-boot-like ONIE Boot Commands in GRUB Prompt](#u-boot-like-onie-boot-commands-in-grub-prompt)
+* [ONIE Boot Commands in GRUB Prompt](#onie-boot-commands-in-grub-prompt)
 
 ## Leagcy BIOS x86 Boot Loader (GRUB2)
 
@@ -264,9 +264,10 @@ reboot the system into ONIE rescue mode:
     /mnt/onie-boot/onie/tools/bin/onie-boot-mode -q -o rescue
 ```
 
-## u-boot-like ONIE Boot Commands in GRUB Prompt
+## ONIE Boot Commands in GRUB Prompt
 
-In the ONIE's GRUB prompt, there are several u-boot-like ONIE boot commands:
+At the ONIE GRUB prompt several commands exist for booting ONIE in the
+various modes:
 
 - onie_install
 - onie_rescue
@@ -278,7 +279,7 @@ In the ONIE's GRUB prompt, there are several u-boot-like ONIE boot commands:
 These commands would be handy for automated testing to boot specific target
 directly.
 
-Before performing the command, it needs to go to GRUB prompt by pressing `c`
+Before performing the command, enter the GRUB prompt by pressing `c`
 in the GRUB menu page:
 
                          GNU GRUB  version 2.02~beta2+e4a1fe391

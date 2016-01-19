@@ -1,5 +1,5 @@
 <!---
-   Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2014 Pete Bratach <pete@cumulusnetworks.com>
    Copyright (C) 2016 david_yang <david_yang@accton.com>
    SPDX-License-Identifier:     GPL-2.0
@@ -265,9 +265,11 @@ NOS to *chainload* the diag OS with low friction.
 The `grub.cfg` for the diag partition must contain all the GRUB menu
 entries the diag OS needs, plus one entry to chainload ONIE.
 
-For ONIE versions up to and including 2015.11 the diagnostic image
-installs GRUB into the MBR.  It is no longer suggesting to install
-GRUB into the MBR for the later versions.
+> **note**
+>
+> For ONIE versions up to and including 2015.11 the diagnostic image
+> installs GRUB into the MBR.  It is no longer recommended to install
+> GRUB into the MBR for the later versions.
 
 If the diagnostic image is installed on versions older than 2015.11,
 it should *only* install GRUB into the diag partition and *not* set
