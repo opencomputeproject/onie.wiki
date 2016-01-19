@@ -1,6 +1,7 @@
 <!---
    Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2014 Pete Bratach <pete@cumulusnetworks.com>
+   Copyright (C) 2016 david_yang <david_yang@accton.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
@@ -39,6 +40,7 @@ the ONIE boot mode to one of:
 - `rescue`
 - `update`
 - `embed`
+- `diag`
 
 The complete help for the tool is:
 
@@ -58,6 +60,7 @@ The complete help for the tool is:
                     uninstall -- ONIE OS uninstall mode
                     update    -- ONIE self update mode
                     embed     -- ONIE self update mode and embed ONIE
+                    diag      -- Hardware Vendor's Diagnostic
                     none      -- Use system default boot mode
 
                     Some platforms may offer additional modes.  Check with
@@ -261,5 +264,22 @@ NOS to *chainload* the diag OS with low friction.
 
 The `grub.cfg` for the diag partition must contain all the GRUB menu
 entries the diag OS needs, plus one entry to chainload ONIE.
+
+For ONIE versions up to and including 2015.11 the diagnostic image
+installs GRUB into the MBR.  It is no longer suggesting to install
+GRUB into the MBR for the later versions.
+
+If the diagnostic image is installed on versions older than 2015.11,
+it should *only* install GRUB into the diag partition and *not* set
+`ONIE` to be the default menu entry.  This makes the boot order
+between the GRUBs on ONIE and diag OS be fixed.
+
+If the diagnostic image is installed on versions newer than 2015.11,
+it should *not* install GRUB into both the MBR and diag partition.
+The later versions supports boot command feeded by diag installer.
+This feature makes ONIE share GRUB with diag OS.  i.e., the diag
+partition does not have its own GRUB instance and `grub.cfg`.  To
+enable the feature, diag installer needs to be revised to meet the
+function.  Please refer to the Demo diag installer in ONIE 2016.02.
 
 [[&lt;&lt; Previous: x86 Linux Kernel|Design-Spec-x86-Linux-Kernel]] | [[Next: x86 Install >>|Design-Spec-x86-Install-and-Recovery]]

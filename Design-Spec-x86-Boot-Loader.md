@@ -1,6 +1,7 @@
 <!---
    Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2014 Pete Bratach <pete@cumulusnetworks.com>
+   Copyright (C) 2016 david_yang <david_yang@accton.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
@@ -12,6 +13,7 @@
   * [Initial ONIE Install (embed)](#initial-onie-install-embed)
   * [After a NOS Installer Runs](#after-a-nos-installer-runs)
   * [Chainloading and Selecting ONIE Mode](#chainloading-and-selecting-onie-mode)
+* [u-boot-like ONIE Boot Commands in GRUB Prompt](#u-boot-like-onie-boot-commands-in-grub-prompt)
 
 ## Leagcy BIOS x86 Boot Loader (GRUB2)
 
@@ -261,5 +263,55 @@ reboot the system into ONIE rescue mode:
     grub-reboot ONIE
     /mnt/onie-boot/onie/tools/bin/onie-boot-mode -q -o rescue
 ```
+
+## u-boot-like ONIE Boot Commands in GRUB Prompt
+
+In the ONIE's GRUB prompt, there are several u-boot-like ONIE boot commands:
+
+- onie_install
+- onie_rescue
+- onie_uninstall
+- onie_update
+- onie_embed
+- diag_bootcmd
+
+These commands would be handy for automated testing to boot specific target
+directly.
+
+Before performing the command, it needs to go to GRUB prompt by pressing `c`
+in the GRUB menu page:
+
+                         GNU GRUB  version 2.02~beta2+e4a1fe391
+
+     +----------------------------------------------------------------------------+
+     |*ONIE: Install OS                                                           |
+     | ONIE: Rescue                                                               |
+     | ONIE: Uninstall OS                                                         |
+     | ONIE: Update ONIE                                                          |
+     | ONIE: Embed ONIE                                                           |
+     |                                                                            |
+     |                                                                            |
+     |                                                                            |
+     |                                                                            |
+     |                                                                            |
+     |                                                                            |
+     |                                                                            |
+     +----------------------------------------------------------------------------+
+
+          Use the ^ and v keys to select which entry is highlighted.
+          Press enter to boot the selected OS, `e' to edit the commands
+          before booting or `c' for a command-line.
+
+In the GRUB prompt, type the command to boot desired target. Take `onie_rescue` as
+an example:
+
+                         GNU GRUB  version 2.02~beta2+e4a1fe391
+
+       Minimal BASH-like line editing is supported. For the first word, TAB
+       lists possible command completions. Anywhere else TAB lists possible
+       device or file completions. ESC at any time exits.
+
+
+    grub> onie_rescue
 
 [[&lt;&lt; Previous: x86 HW Requirements|Design-Spec-x86-HW-Requirements]] | [[Next: x86 Linux Kernel >>|Design-Spec-x86-Linux-Kernel]]
