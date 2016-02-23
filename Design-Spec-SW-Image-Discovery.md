@@ -219,7 +219,6 @@ configuration methods are tried in order:
     argument
 1.  DHCPv6 -- Planned, but not yet implemented
 1.  DHCPv4
-1.  Fall back IPv4 address
 1.  Link Local IPv4 address (see [RFC-3927](https://tools.ietf.org/html/rfc3927))
 
 The static configuration uses the `ip`
