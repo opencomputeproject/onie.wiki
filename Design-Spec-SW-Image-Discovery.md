@@ -1,7 +1,7 @@
 <!---
    Copyright (C) 2013-2015 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2013-2014 Pete Bratach <pete@cumulusnetworks.com>
-   Copyright (C) 2015 Carlos Cardenas <carlos@cumulusnetworks.com>
+   Copyright (C) 2015-2016 Carlos Cardenas <carlos@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
@@ -141,6 +141,12 @@ would be:
     onie-installer-x86_64-SWITCH_SILICON_VENDOR
     onie-installer-x86_64
     onie-installer
+
+
+> **Note**
+>
+> ONIE 2016.05 introduced `onie-installer-<cpu_arch>-<switch_silicon_vendor>`.
+> All previous versions will not include this naming item.
 
 > **Note**
 >
