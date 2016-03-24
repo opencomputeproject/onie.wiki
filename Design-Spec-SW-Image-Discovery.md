@@ -46,6 +46,15 @@ definitions:
     different hardware revision of a machine
 - platform -- A string of the form
     `<ARCH>-<MACHINE>-<MACHINE-REVISION>`
+- switch-silicon-vendor -- A string of one of the following, used to track ASIC silicon vendor
+
+| Silicon Vendor | String |
+|----------------|--------|
+| Broadcom  | bcm |
+| Centec | centec |
+| Mellanox | mlnx |
+| Qemu | qemu |
+| Unknown | unknown |
 
 > **Note**
 >
@@ -119,6 +128,7 @@ order:
 1.  `onie-installer-<arch>-<vendor>_<machine>-r<machine_revision>`
 1.  `onie-installer-<arch>-<vendor>_<machine>`
 1.  `onie-installer-<vendor>_<machine>`
+1.  `onie-installer-<cpu_arch>-<switch_silicon_vendor>`
 1.  `onie-installer-<arch>`
 1.  `onie-installer`
 
@@ -128,6 +138,7 @@ would be:
     onie-installer-x86_64-VENDOR_MACHINE-r0
     onie-installer-x86_64-VENDOR_MACHINE
     onie-installer-VENDOR_MACHINE
+    onie-installer-x86_64-SWITCH_SILICON_VENDOR
     onie-installer-x86_64
     onie-installer
 
