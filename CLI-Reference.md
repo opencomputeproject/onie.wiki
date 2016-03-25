@@ -216,6 +216,7 @@ Option | Description
 -f | ONIE configuration version
 -d | ONIE build date
 -t | ONIE partition type
+-S | ONIE switch silicon vendor
 
 #### EXAMPLES
 
