@@ -1,5 +1,5 @@
 <!---
-   Copyright (C) 2015 Carlos Cardenas <carlos@cumulusnetworks.com>
+   Copyright (C) 2015-2016 Carlos Cardenas <carlos@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
@@ -140,41 +140,41 @@ LOADER=> boot
 ### Local file systems (USB for example)
 Prior to booting ONIE, a USB memory stick with an ONIE image conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].  Boot device.  *This test is only valid for those devices that contain a USB port.*
 
-**PASS Criteria: ONIE installs image from USB device using all options of the naming scheme. Tests 3 - 7.**
+**PASS Criteria: ONIE installs image from USB device using all options of the naming scheme. Tests 3 - 8.**
 
 ### Exact URLs from DHCPv4
 
 Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured to parse out [[VIVSO | Design-Spec-SW-Image-Discovery#vendor-identifying-vendor-specific-information-vivso]] and other DHCP options.  When using ```default-url```, please ensure the appropriate service (ftp, http, or tftp) is enabled.
 
-**PASS Criteria:  ONIE installs image using Exact URLs from DHCPv4 (all 4 targets).  Tests 8 - 11.**
+**PASS Criteria:  ONIE installs image using Exact URLs from DHCPv4 (all 4 targets).  Tests 9 - 12.**
 
 ### Inexact URLs (Partial URLs) based on DHCP responses
 Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured with four options (configured one at a time).  Please refer to [[Inexact URLs | Design-Spec-SW-Image-Discovery#partial-installer-urls]] based on DHCP responses for the four options.  All options except for the TFTP bootfile, will locate the image by conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
 
-**PASS Criteria: ONIE installs image using Inexact URLs from 4 DHCPv4 options (all 16 tests). Tests 12 - 27.**
+**PASS Criteria: ONIE installs image using Inexact URLs from 4 DHCPv4 options (all 19 tests). Tests 13 - 31.**
 
 ### Inexact URLs based on default ONIE server name `onie-server`
 
 Configure DNS to serve the IP address of the ONIE image server for the name `onie-server`.  This server name is used for inexact URLs for both `http` and `tftp` protocols.  Attempt each protocol separately.
 
-**PASS Criteria: ONIE installs image using Inexact URLs for `http` and `tftp` from the server `onie-server`. Tests 80 - 89.**
+**PASS Criteria: ONIE installs image using Inexact URLs for `http` and `tftp` from the server `onie-server`. Tests 32 - 43.**
 
 ### IPv4 Link Local Address ([RFC-3927](https://tools.ietf.org/html/rfc3927))
 
 Prior to booting ONIE, ensure the ONIE image server has a IPv4 link local address configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
 
-**PASS Criteria: ONIE installs image from IPv4 link local neighbor device using all options of the naming scheme. Tests 90 - 94.**
+**PASS Criteria: ONIE installs image from IPv4 link local neighbor device using all options of the naming scheme. Tests 44 - 49.**
 
 ### IPv6 Neighbors
 
 Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
 
-**PASS Criteria: ONIE installs image from IPv6 neighbor device using all options of the naming scheme. Tests 28 - 32.**
+**PASS Criteria: ONIE installs image from IPv6 neighbor device using all options of the naming scheme. Tests 50 - 55.**
 
 ### TFTP Waterfall
 Prior to booting ONIE, ensure the ONIE image server has the TFTP service enabled and configured.
 
-**PASS Criteria: ONIE installs image from TFTP waterfall using all options of the naming scheme. Tests 33 - 37.**
+**PASS Criteria: ONIE installs image from TFTP waterfall using all options of the naming scheme. Tests 56 - 61.**
 
 ## NOS Uninstallation
 To perform the NOS uninstallation will depend on where in the boot process the device is in.
@@ -190,7 +190,7 @@ Otherwise (PowerPC)
 # reboot
 ```
 
-**PASS Criteria: ONIE boots up and performs the uninstallation phase erasing all blocks of the previous image. Tests 74 - 76.**
+**PASS Criteria: ONIE boots up and performs the uninstallation phase erasing all blocks of the previous image. Tests 122 - 124.**
 
 ## ONIE Self Update
 
@@ -203,46 +203,46 @@ LOADER=> setenv onie_debugargs install_url=<URL>
 LOADER=> boot
 ```
 
-**PASS Criteria: ONIE updates the specified image. Test 38.**
+**PASS Criteria: ONIE updates the specified image. Test 62.**
 
 ### Local file systems (USB for example)
 Prior to booting ONIE, a USB memory stick with an ONIE image conforming to the naming scheme [[naming scheme | Design-Spec-SW-Updating-ONIE#specifying-the-updater-url]].  Boot device.  *This test is only valid for those devices that contain a USB port.*
 
-**PASS Criteria: ONIE updates image from USB device using all options of the naming scheme. Tests 39 - 43.**
+**PASS Criteria: ONIE updates image from USB device using all options of the naming scheme. Tests 63 - 68.**
 
 ### Exact URLs from DHCPv4
 
 Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured to parse out [[VIVSO | Design-Spec-SW-Image-Discovery#vendor-identifying-vendor-specific-information-vivso]] and other DHCP options.  When using ```default-url```, please ensure the appropriate service (ftp, http, or tftp) is enabled.
 
-**PASS Criteria:  ONIE updates image using Exact URLs from DHCPv4 (all 4 targets).  Tests 44 - 47.**
+**PASS Criteria:  ONIE updates image using Exact URLs from DHCPv4 (all 4 targets).  Tests 69 - 72.**
 
 ### Inexact URLs (Partial URLs) based on DHCP responses
 Prior to booting ONIE, ensure the ONIE image server has the DHCP server configured with four options (configured one at a time).  Please refer to [[Inexact URLs | Design-Spec-SW-Image-Discovery#partial-installer-urls]] based on DHCP responses for the four options.  All options except for the TFTP bootfile, will locate the image by conforming to the [[naming scheme | Design-Spec-SW-Updating-ONIE#specifying-the-updater-url]].
 
-**PASS Criteria: ONIE updates image using Inexact URLs from 4 DHCPv4 options (all 16 tests). Tests 48 - 63.**
+**PASS Criteria: ONIE updates image using Inexact URLs from 4 DHCPv4 options (all 19 tests). Tests 73 - 91.**
 
 ### Inexact URLs based on default ONIE server name `onie-server`
 
 Configure DNS to serve the IP address of the ONIE image server for the name `onie-server`.  This server name is used for inexact URLs for both `http` and `tftp` protocols.  Attempt each protocol separately.
 
-**PASS Criteria: ONIE updates image using Inexact URLs for `http` and `tftp` from the server `onie-server`. Tests 95 - 104.**
+**PASS Criteria: ONIE updates image using Inexact URLs for `http` and `tftp` from the server `onie-server`. Tests 92 - 103.**
 
 ### IPv4 Link Local Address ([RFC-3927](https://tools.ietf.org/html/rfc3927))
 
 Prior to booting ONIE, ensure the ONIE image server has a IPv4 link local address configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Image-Discovery#default-file-name-search-order]].
 
-**PASS Criteria: ONIE updates image from IPv4 link local neighbor device using all options of the naming scheme. Tests 105 - 109.**
+**PASS Criteria: ONIE updates image from IPv4 link local neighbor device using all options of the naming scheme. Tests 104 - 109.**
 
 ### IPv6 Neighbors
 
 Prior to booting ONIE, ensure the ONIE image server has IPv6 configured and running a web server with the ONIE images conforming to the [[naming scheme | Design-Spec-SW-Updating-ONIE#specifying-the-updater-url]].
 
-**PASS Criteria: ONIE updates image from IPv6 neighbor device using all options of the naming scheme. Tests 64 - 68.**
+**PASS Criteria: ONIE updates image from IPv6 neighbor device using all options of the naming scheme. Tests 110 - 115.**
 
 ### TFTP Waterfall
 Prior to booting ONIE, ensure the ONIE image server has the TFTP service enabled and configured.
 
-**PASS Criteria: ONIE updates image from TFTP waterfall using all options of the naming scheme. Tests 69 - 73.**
+**PASS Criteria: ONIE updates image from TFTP waterfall using all options of the naming scheme. Tests 116 - 121.**
 
 ## Rescue Mode
 To enter rescue mode will depend on where in the boot process the device is in.
@@ -259,7 +259,7 @@ Otherwise: (PowerPC)
 # reboot
 ```
 
-**PASS Criteria: ONIE boots up without the discover mechanism running. Tests 77 - 79.  Verify with boot screen saying:**
+**PASS Criteria: ONIE boots up without the discover mechanism running. Tests 125 - 127.  Verify with boot screen saying:**
 ```
 discover: Rescue mode detected.  Installer disabled.
 ```
