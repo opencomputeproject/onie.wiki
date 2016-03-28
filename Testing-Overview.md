@@ -127,13 +127,19 @@ The other way to retrieve this information is from within ONIE (e.g. rescue mode
 ## NOS Image discovery and Installation
 
 ### Statically configured (passed from boot loader)
-Prior to booting into ONIE, the environment variable ```install_url``` needs to be set.  To ensure ONIE will perform the installation regardless if there is a NOS installed, the variable ```onie_boot_reason``` needs to be set to ```install```. (PowerPC example)
+Prior to booting into ONIE, the environment variable ```install_url``` needs to be set.  To ensure ONIE will perform the installation regardless if there is a NOS installed, the variable ```onie_boot_reason``` needs to be set to ```install```.
+
+(U-boot example)
 
 ```
 LOADER=> setenv onie_boot_reason install
 LOADER=> setenv onie_debugargs install_url=<URL>
 LOADER=> boot
 ```
+
+(GRUB example)
+
+From GRUB menu, choose ```ONIE: Install``` and press ```e``` to edit the GRUB entry. Add the ```onie_debugargs``` field and values and boot.
 
 **PASS Criteria: ONIE installs the specified image. Test 2.**
 
@@ -180,14 +186,29 @@ Prior to booting ONIE, ensure the ONIE image server has the TFTP service enabled
 To perform the NOS uninstallation will depend on where in the boot process the device is in.
 If the device is powered off:
 * Boot device
-* Break out to UBoot prompt (PowerPC)
+
+(UBoot)
+
+* Break out to UBoot prompt (UBoot)
 ```
 LOADER=> run onie_uninstall
 ```
-Otherwise (PowerPC)
+
+(x86)
+* Select ```ONIE: Uninstall NOS``` from the GRUB menu (x86)
+
+To set ONIE to uninstall via the boot reason option,
+
+(UBoot)
 ```
 # fw_setenv onie_boot_reason uninstall
 # reboot
+```
+
+(x86, from ONIE rescue prompt)
+```
+ONIE:/# onie-boot-mode -o uninstall
+ONIE:/# reboot
 ```
 
 **PASS Criteria: ONIE boots up and performs the uninstallation phase erasing all blocks of the previous image. Tests 122 - 124.**
@@ -195,13 +216,19 @@ Otherwise (PowerPC)
 ## ONIE Self Update
 
 ### Statically configured (passed from boot loader)
-Prior to booting into ONIE, the environment variable ```install_url``` needs to be set.  To ensure ONIE will perform the installation regardless if there is a NOS installed, the variable ```onie_boot_reason``` needs to be set to ```update```. (PowerPC example)
+Prior to booting into ONIE, the environment variable ```install_url``` needs to be set.  To ensure ONIE will perform the installation regardless if there is a NOS installed, the variable ```onie_boot_reason``` needs to be set to ```update```. 
+
+(UBoot example)
 
 ```
 LOADER=> setenv onie_boot_reason update
 LOADER=> setenv onie_debugargs install_url=<URL>
 LOADER=> boot
 ```
+
+(GRUB example)
+
+From GRUB menu, choose ```ONIE: Update``` and press ```e``` to edit the GRUB entry. Add the ```onie_debugargs``` field and values and boot.
 
 **PASS Criteria: ONIE updates the specified image. Test 62.**
 
@@ -248,15 +275,30 @@ Prior to booting ONIE, ensure the ONIE image server has the TFTP service enabled
 To enter rescue mode will depend on where in the boot process the device is in.
 If the device is powered off:
 * Boot device
-* Break out to UBoot prompt (PowerPC)
+
+(UBoot)
+
+* Break out to UBoot prompt
 ```
 LOADER=> run onie_rescue
 ```
 
-Otherwise: (PowerPC)
+(x86)
+* Select ```ONIE: Uninstall NOS``` from the GRUB menu (x86)
+
+To set ONIE to install via the boot reason option,
+
+(UBoot)
+
 ```
 # fw_setenv onie_boot_reason rescue
 # reboot
+```
+
+(x86, from ONIE rescue prompt)
+```
+ONIE:/# onie-boot-mode -o rescue
+ONIE:/# reboot
 ```
 
 **PASS Criteria: ONIE boots up without the discover mechanism running. Tests 125 - 127.  Verify with boot screen saying:**
