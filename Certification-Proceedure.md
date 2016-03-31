@@ -22,7 +22,7 @@ The certification of ONIE (starting with 2014.08) has the following processes.
 
 ### Logistics
 **NOTE: If you have not met the Prerequisites, do not proceed with the following until it has all been met.  No exceptions will be made.**
-* Submit device(s) to ONIE certification lab
+* Submit device(s) to ONIE certification lab at UNH-IOL
    * **NOTE: device is not returnable as this device will be used for all future ONIE certifications (on vendor's request)**
    * The recommended number of devices is 3 per SKU to ensure a working model for the lifetime of the device.  However, 1 per SKU is acceptable **if** the vendor is able to provide parts (RMA) for the lifetime of the device.
    * If the device is able to take a different CPU module complex to make another SKU, then a separate set of device(s) must be submitted.  The lab will not be swapping out CPU module complexes to test a different SKU.
