@@ -355,7 +355,6 @@ express the **exact** URL of the NOS installer. When interpreting
 URLs, ONIE accepts the following URI schemes:
 
 - `http://server/path/....`
-- `https://server/path/....`
 - `ftp://server/path/....`
 - `tftp://server/path/....`
 
