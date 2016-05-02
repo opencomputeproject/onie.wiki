@@ -41,7 +41,7 @@ The reasons for supporting this strategy:
   the base ONIE image.
 
 - HW vendors own firmware updates.  They know what their firmware
-  updtes require.
+  updates require.
 
 - ONIE context is NOS agnostic.  No need to write firmware update
   images for various operating systems.
@@ -58,8 +58,13 @@ discovery mechanisms allows firmware updates to be deployed at scale.
 
 ### Firmware Update Flow
 
-Once initiated, the firmware update process will reboot into ONIE
-once, perform the update and then return to the previous boot state.
+The work flow of a firmware update within ONIE goes as follows:
+
+- Stage firmware update for processing from the NOS
+- Reboot into ONIE update mode
+- The update is applied within ONIE context
+- The system reboots, returning to the previous boot state
+
 The update should not require a re-install of the NOS or wipe out any
 partitions.
 
