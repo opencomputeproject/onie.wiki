@@ -74,7 +74,7 @@ It is possible to deploy an ONIE firmware updater image using the
 existing DHCP/HTTP and waterfall methods.  Those methods work
 extremely well when initially installing a NOS.
 
-In practice, however, we seen that configuring the DHCP server can be
+In practice, however, we see that configuring the DHCP server can be
 burdensome depending on the nature of the user's engineering
 departments and business functions.  Sometimes one group is
 responsible for the initial NOS install and another application group
@@ -122,7 +122,11 @@ firmware updates.
 > The staging of firmware updates is only supported for x86_64 based
 > systems.  These systems have a readily available disk partition
 > dedicated to ONIE, providing a storage location for staged updates.
-> Other CPU types, like PowerPC and ARM, do not.
+>
+> Other CPU types, like PowerPC and ARM, do not have a staging
+> partition.  For these systems the firmware update can be applied
+> using the traditional DHCP/HTTP ONIE update methods or applied
+> directly at the ONIE prompt, using the `onie-self-update` command.
 
 
 ### Processing Staged Firmware Updates (x86_64 only)
