@@ -14,7 +14,7 @@ vendors at scale.
 For the purposes of this section, firmware is defined as:
 
 - the ONIE software (kernel + initramfs), everything in an ONIE
-  updater image.
+  updater image, see [Design-Spec-SW-Updating-ONIE](#ONIE-Update-Image-Format).
 
 - BIOS / UEFI firmware.  The data that lives in an 8MB SPI-ROM on most
   x86 platforms.
