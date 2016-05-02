@@ -53,27 +53,6 @@ Another difference is when using DHCP [[Vendor-Identifying Vendor-Specific Infor
 Also, as described in [[Rescue and Recovery|Design-Spec-SW-NOS-Interface#rescue-and-recovery]], you can use the
 `onie-self-update` command to specify an updater URL from rescue mode.
 
-### Searching Firmware Update Directory (New in 2015.08 release)
-
-In addition to the previously described update image discovery
-mechanisms, the 2015.08 release adds an additional update image
-discovery mechanism for x86 systems.  This is in addition to the
-existing DHCP/HTTP/TFTP methods.  All the existing image discovery
-methods are still applicable for firmware updates.
-
-Background: On x86 systems, ONIE uses a persistent GPT partition on
-the mass storage medium signified by the GUID
-7412F7D5-A156-4B13-81DC-867174929325 with the name `ONIE-BOOT`.  When
-ONIE is running this partition is mounted as /mnt/onie-boot.
-
-The new image discovery mechanism consults an ONIE update directory,
-residing in the `ONIE-BOOT` partition, for pending update images and
-processes any images found in lexicographical order.  This allows for
-processing multiple update images at a time.
-
-For managing firmware updates see the
-[[Firmware Updates|Design-Spec-Firmware-Updates]] section.
-
 ## ONIE Update Image Format
 
 The ONIE update image adheres to the following format:
@@ -107,42 +86,7 @@ options:
 
 ## Delivering General Firmware Updates using ONIE
 
-It is strongly encouraged to use the ONIE update mechanism for
-delivering general firmware updates.  For the purposes of this section
-*firmware* includes all of the following:
-
-- the ONIE update software (kernel + initramfs), everything in an ONIE
-  updater image today.
-
-- BIOS / UEFI firmware.  The data that lives in an 8MB SPI-ROM on most
-  x86 platforms.
-
-- CPU microcode updates.  Usually these are packaged as BIOS firmware
-  updates.
-
-- CPLD and FPGA programs.  Most platforms have some number of CPLDs
-  and FPGAs that require field updates.  These devices are typically
-  upgraded via JTAG I/O signals, usually connected to a GPIO
-  controller on the CPU complex.
-
-Firmware updates should happen in the context of ONIE.  The reasons
-for supporting this strategy:
-
-- HW vendors own ONIE, so they can add necessary drivers and tools.
-
-- HW vendors own firmware updates
-
-- ONIE context is NOS agnostic
-
-- ONIE context provides the HW vendors a stable environment to develop
-  and test their updates
-
-The firmware update can be performed via the "ONIE update" mechanism,
-which will reboot into ONIE once, perform the update and then return
-to the previous boot state.  The update should not require a
-re-install of the NOS or wipe out any partitions.
-
-ONIE update mode can use all of the ONIE image discovery mechanisms to
-locate the update image and execute it.
+For managing firmware updates see the
+[[Firmware Updates|Design-Spec-Firmware-Updates]] section.
 
 [[&lt;&lt; Previous: NOS Interface|Design-Spec-SW-NOS-Interface]] | [[Next: HW Diagnostics >>|Design-Spec-HW-Diagnostics]]
