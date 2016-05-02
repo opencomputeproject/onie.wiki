@@ -1,5 +1,5 @@
 <!---
-   Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
@@ -13,6 +13,7 @@
   * [[NOS Interface|Design-Spec-SW-NOS-Interface]]
   * [[Updating ONIE|Design-Spec-SW-Updating-ONIE]]
   * [[Hardware Diagnostics|Design-Spec-HW-Diagnostics]]
+  * [[Firmware Updates|Design-Spec-Firmware-Updates]]
 * [[PowerPC CPU Architecture Design|Design-Spec-PowerPC]]
   * [[HW Requirements|Design-Spec-PowerPC-HW-Requirements]]
   * [[Boot Loader|Design-Spec-PowerPC-Boot-Loader]]

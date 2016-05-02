@@ -1,5 +1,5 @@
 <!---
-   Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
@@ -13,3 +13,4 @@ applies to all CPU architectures unless otherwise noted.
 * [[NOS Interface|Design-Spec-SW-NOS-Interface]]
 * [[Updating ONIE|Design-Spec-SW-Updating-ONIE]]
 * [[Hardware Diagnostics|Design-Spec-HW-Diagnostics]]
+* [[Firmware Updates|Design-Spec-Firmware-Updates]]

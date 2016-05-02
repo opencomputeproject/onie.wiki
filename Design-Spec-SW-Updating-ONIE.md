@@ -1,5 +1,5 @@
 <!---
-   Copyright (C) 2013-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2013,2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2013 Pete Bratach <pete@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
@@ -71,9 +71,8 @@ residing in the `ONIE-BOOT` partition, for pending update images and
 processes any images found in lexicographical order.  This allows for
 processing multiple update images at a time.
 
-For managing firmware updates see the documentation for the
-[[onie-fwpkg command|CLI-Reference#onie-fwpkg]].  This covers staging,
-unstaging and querying information about pending firmware updates.
+For managing firmware updates see the
+[[Firmware Updates|Design-Spec-Firmware-Updates]] section.
 
 ## ONIE Update Image Format
 

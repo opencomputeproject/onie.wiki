@@ -1,0 +1,174 @@
+<!---
+   Copyright (C) 2016 Curt Brune <curt@cumulusnetworks.com>
+   SPDX-License-Identifier:     GPL-2.0
+-->
+
+## Firmware Updates
+
+One of the goals of the ONIE project is to operate at scale.  On
+occasion a hardware vendor has the need to update the "firmware" on
+existing hardware platforms in the field.  ONIE provides a mechanism
+that allows end customers to deploy firmware updates provided by HW
+vendors at scale.
+
+For the purposes of this section, firmware is defined as:
+
+- the ONIE software (kernel + initramfs), everything in an ONIE
+  updater image.
+
+- BIOS / UEFI firmware.  The data that lives in an 8MB SPI-ROM on most
+  x86 platforms.
+
+- CPLD programs.  Most platforms have some number of CPLDs (3 seems
+  typical) that require updates.  CPLDs are typically upgraded via
+  JTAG I/O signals, usually connected to a GPIO controller on the CPU
+  complex.
+
+### Firmware Updates Happen in ONIE Context
+
+Historically firmware update images are often delivered to customers
+as executables for a particular operating system.  That places a
+rather large burden on the hardware vendor to provide firmware update
+images for many different operating system flavors.
+
+For ONIE enabled hardware, firmware updates happen in the context of
+ONIE.  In other words the update is *applied* while the ONIE kernel is
+running, using tools from the ONIE system.
+
+The reasons for supporting this strategy:
+
+- HW vendors own ONIE, so they can add necessary drivers and tools to
+  the base ONIE image.
+
+- HW vendors own firmware updates.  They know what their firmware
+  updtes require.
+
+- ONIE context is NOS agnostic.  No need to write firmware update
+  images for various operating systems.
+
+- ONIE context provides the HW vendors a stable environment to develop
+  and test their updates.
+
+### Automating Firmware Updates
+
+Firmware update images behave just like ONIE self-update images, using
+the same image discovery mechanisms described in
+[[Updating ONIE|Design-Spec-SW-Updating-ONIE]].  Using the same image
+discovery mechanisms allows firmware updates to be deployed at scale.
+
+### Firmware Update Flow
+
+Once initiated, the firmware update process will reboot into ONIE
+once, perform the update and then return to the previous boot state.
+The update should not require a re-install of the NOS or wipe out any
+partitions.
+
+### Initiating Firmware Updates from the NOS
+
+It is possible to deploy an ONIE firmware updater image using the
+existing DHCP/HTTP and waterfall methods.  Those methods work
+extremely well when initially installing a NOS.
+
+In practice, however, we seen that configuring the DHCP server can be
+burdensome depending on the nature of the user's engineering
+departments and business functions.  Sometimes one group is
+responsible for the initial NOS install and another application group
+is responsible for the daily use of the hardware.  Sometimes all the
+machines are installed/configured in one location and then racks of
+gear are shipped around to world to global data centers.
+
+For an in field update the application group will likely be on the
+front lines.
+
+With this in mind, ONIE provides a mechanism to address the case of an
+end user with multiple (say, hundreds) of switches with the NOS
+already installed and configured.  The user wants to update the
+firmware with minimal disruption to the systems using an existing
+orchestration mechanism.  We should not have to re-install the NOS,
+nor reconfigure the NOS as part of the firmware update.
+
+This mechanism enables this firmware update work flow:
+
+1. [user] downloads the firmware update image from the running NOS
+
+2. [user] stages the firmware update in the ONIE disk partition
+
+3. [user] reboots into ONIE update mode
+
+4. ONIE locates and applies the firmware update
+
+5. System reboots the system back into the NOS
+
+The steps labeled [user] above can be automated using a devops
+orchestration system, like Ansible, Puppet, Chef, etc.
+
+Deploying firmware updates via the existing orchestration mechanism is
+far easier for the application group, since that is how they do
+everything.  They do not need to configure DHCP servers, etc. in this
+scenario.
+
+For more information on the tool for staging firmware updates see the
+documentation for the [[onie-fwpkg command|CLI-Reference#onie-fwpkg]].
+This covers staging, unstaging and querying information about pending
+firmware updates.
+
+> **Note**
+>
+> The staging of firmware updates is only supported for x86_64 based
+> systems.  These systems have a readily available disk partition
+> dedicated to ONIE, providing a storage location for staged updates.
+> Other CPU types, like PowerPC and ARM, do not.
+
+
+### Processing Staged Firmware Updates (x86_64 only)
+
+Once a firmware update is staged, as described in the previous
+section, the ONIE run time must locate it during the update discovery
+phase.  This amounts to an additional update image discovery
+mechanism.
+
+Background: On x86 systems, ONIE uses a persistent GPT partition on
+the mass storage medium signified by the GUID
+7412F7D5-A156-4B13-81DC-867174929325.  When ONIE is running this
+partition is mounted as /mnt/onie-boot.
+
+A directory in the persistent ONIE partition is used for staging ONIE
+update images.  This directory is called the ONIE update directory.
+
+The update image discovery mechanism searches the ONIE update
+directory for pending firmware update images and processes any images
+found in lexicographical order.  This allows for processing multiple
+update images at a time.
+
+Each pending update found in the update directory is retried up to 5
+times if it fails.  This helps cover intermittent failures of firmware
+updates.
+
+Each time an attempt is made to install an update, a "results record"
+is created to track the outcome of the update.  The record includes
+information about the update version and whether the update was
+successful or not.  These records are stored persistently in the ONIE
+partition.
+
+The [[onie-fwpkg command|CLI-Reference#onie-fwpkg]] command has
+options for dumping the result records and update status.
+
+### Format of Firmware Update Image
+
+The firmware update image is created just like a NOS installer (or an
+ONIE update image).  The image itself is an executable, traditionally
+written as a self-extracting shell archive.  The additional
+requirement on the firmware update image, same as the ONIE update
+image, is that the image must include the string `ONIE-UPDATER-COOKIE`
+within the first 100 lines of the image.
+
+For an example of how to create a self-extracting shell archive, see
+the code for the DEMO OS installer.  In this case, instead of the
+install.sh script "installing an OS", the firmware update install.sh
+script would update the firmware.
+
+In is the responsibility of the hardware vendor to include any
+necessary utilities in the firmware update image.  For example any
+custom programs for updating CPLDs or BIOS images.
+
+[[&lt;&lt; Previous: HW Diagnostics|Design-Spec-HW-Diagnostics]] | [[Next: PowerPC HW Requirements >>|Design-Spec-PowerPC-HW-Requirements]]

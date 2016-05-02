@@ -1,5 +1,5 @@
 <!---
-   Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
@@ -29,4 +29,4 @@ Also to assist in creating a diag image the ONIE distribution provides
 a demonstration diagnostic image installer. See the [[Demo Diagnostic OS Installer|Demo-Diag#demo-diagnostic-os-installer]]
 section for more information.
 
-[[&lt;&lt; Previous: Updating ONIE|Design-Spec-SW-Updating-ONIE]] | [[Next: PowerPC HW Requirements >>|Design-Spec-PowerPC-HW-Requirements]]
+[[&lt;&lt; Previous: Updating ONIE|Design-Spec-SW-Updating-ONIE]] | [[Next: Firmware Updates >>|Design-Spec-Firmware-Updates]]
