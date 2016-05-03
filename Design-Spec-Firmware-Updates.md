@@ -91,8 +91,8 @@ With this in mind, ONIE provides a mechanism to address the case of an
 end user with multiple (say, hundreds) of switches with the NOS
 already installed and configured.  The user wants to update the
 firmware with minimal disruption to the systems using an existing
-orchestration mechanism.  We should not have to re-install the NOS,
-nor reconfigure the NOS as part of the firmware update.
+orchestration tool.  We should not have to re-install the NOS, nor
+reconfigure the NOS as part of the firmware update.
 
 This mechanism enables this firmware update work flow:
 

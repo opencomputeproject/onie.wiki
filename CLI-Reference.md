@@ -284,7 +284,8 @@ For the `-o` option the available ONIE mode settings are:
 
 #### Availability
 
-This command is available in the 2015.08 release and beyond.
+This command is available in the 2015.08 release and beyond for x86_64
+systems.  This command is not supported on ARM or PowerPC.
 
 #### SYNOPSIS
 
