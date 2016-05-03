@@ -13,6 +13,7 @@
     * [[NOS Interface|Design-Spec-SW-NOS-Interface]]
     * [[Updating ONIE|Design-Spec-SW-Updating-ONIE]]
     * [[Hardware Diagnostics|Design-Spec-HW-Diagnostics]]
+    * [[Firmware Updates|Design-Spec-Firmware-Updates]]
   * [[PowerPC CPU Architecture Design|Design-Spec-PowerPC]]
     * [[HW Requirements|Design-Spec-PowerPC-HW-Requirements]]
     * [[Boot Loader|Design-Spec-PowerPC-Boot-Loader]]
