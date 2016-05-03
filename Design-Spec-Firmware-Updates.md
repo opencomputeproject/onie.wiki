@@ -53,8 +53,9 @@ The reasons for supporting this strategy:
 
 Firmware update images behave just like ONIE self-update images, using
 the same image discovery mechanisms described in
-[[Updating ONIE|Design-Spec-SW-Updating-ONIE]].  Using the same image
-discovery mechanisms allows firmware updates to be deployed at scale.
+[Updating ONIE](Design-Spec-SW-Updating-ONIE#specifying-the-updater-url).
+Using the same image discovery mechanisms allows firmware updates to
+be deployed at scale.
 
 ### Firmware Update Flow
 
