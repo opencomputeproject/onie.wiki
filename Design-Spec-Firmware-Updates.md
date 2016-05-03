@@ -176,7 +176,7 @@ root@nos:/tmp# /mnt/onie-boot/onie/tools/bin/onie-fwpkg show
 ** Pending firmware update information:
 Name                              | Version                    | Attempts |Size (Bytes)  | Date
 ==================================+============================+==========+==============+====================
-onie-updater-x86_64-kvm_x86_64-r0 | firmware-demo-201605031508 |        0 |     11470711 | 2016-05-03 22:29:27
+onie-firmware-update              | firmware-demo-201605031508 |        0 |     11470711 | 2016-05-03 22:29:27
 ==================================+============================+==========+==============+====================
 root@nos:/tmp# umount /mnt/onie-boot
 ```
@@ -190,6 +190,8 @@ This example shows:
 
 - executing the `onie-fwpkg` command with the `add` sub-command.  This
   displays any currently pending firmware updates.
+
+Next reboot the system in `ONIE Update` mode and the update is applied.
 
 ### Firmware Update Image Format
 
