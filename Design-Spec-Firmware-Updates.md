@@ -138,10 +138,12 @@ section, the ONIE run time must locate it during the update discovery
 phase.  This amounts to an additional update image discovery
 mechanism.
 
-Background: On x86 systems, ONIE uses a persistent GPT partition on
-the mass storage medium signified by the GUID
-7412F7D5-A156-4B13-81DC-867174929325.  When ONIE is running this
-partition is mounted as /mnt/onie-boot.
+> **Background**
+>
+> On x86 systems, ONIE uses a persistent GPT partition on the mass
+> storage medium signified by the GUID
+> 7412F7D5-A156-4B13-81DC-867174929325.  When ONIE is running this
+> partition is mounted as /mnt/onie-boot.
 
 A directory in the persistent ONIE partition is used for staging ONIE
 update images.  This directory is called the ONIE update directory.
