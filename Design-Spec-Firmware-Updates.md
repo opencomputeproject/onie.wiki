@@ -161,7 +161,37 @@ partition.
 The [[onie-fwpkg command|CLI-Reference#onie-fwpkg]] command has
 options for dumping the result records and update status.
 
-### Format of Firmware Update Image
+#### Example: Staging a Firmware Update From a NOS
+
+Here are the concrete steps to take from a NOS to stage a firmware
+update:
+
+```
+root@nos:/tmp# wget http://10.0.2.2/onie/onie-firmware-update
+root@nos:/tmp# mkdir -p /mnt/onie-boot
+root@nos:/tmp# mount LABEL=ONIE-BOOT /mnt/onie-boot
+root@nos:/tmp# /mnt/onie-boot/onie/tools/bin/onie-fwpkg add onie-firmware-update
+Staging firmware update: /tmp/onie-updater-x86_64-kvm_x86_64-r0
+root@nos:/tmp# /mnt/onie-boot/onie/tools/bin/onie-fwpkg show
+** Pending firmware update information:
+Name                              | Version                    | Attempts |Size (Bytes)  | Date
+==================================+============================+==========+==============+====================
+onie-updater-x86_64-kvm_x86_64-r0 | firmware-demo-201605031508 |        0 |     11470711 | 2016-05-03 22:29:27
+==================================+============================+==========+==============+====================
+root@nos:/tmp# umount /mnt/onie-boot
+```
+
+This example shows:
+
+- mounting the ONIE-BOOT partition, where the ONIE tools reside.
+
+- executing the `onie-fwpkg` command with the `add` sub-command.  This
+  stages the update in the ONIE-BOOT partition.
+
+- executing the `onie-fwpkg` command with the `add` sub-command.  This
+  displays any currently pending firmware updates.
+
+### Firmware Update Image Format
 
 The firmware update image is created just like an ONIE update image.
 The image itself is an executable, traditionally written as a
