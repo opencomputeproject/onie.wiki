@@ -73,7 +73,7 @@ partitions.
 It is possible to deploy an ONIE firmware updater image using the
 existing DHCP/HTTP and waterfall methods.  The image discovery methods
 are described in
-[foo](Design-Spec-SW-Updating-ONIE#specifying-the-updater-url).
+[Updating ONIE](Design-Spec-SW-Updating-ONIE#specifying-the-updater-url).
 
 In practice, however, we see that configuring the DHCP server can be
 burdensome depending on the nature of the user's engineering
