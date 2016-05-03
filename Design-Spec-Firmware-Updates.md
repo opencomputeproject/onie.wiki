@@ -134,16 +134,15 @@ firmware updates.
 ### Processing Staged Firmware Updates (x86_64 only)
 
 Once a firmware update is staged, as described in the previous
-section, the ONIE run time must locate it during the update discovery
-phase.  This amounts to an additional update image discovery
-mechanism.
+section, the ONIE run time must locate it during the update image
+discovery phase.
 
 > **Background**
 >
 > On x86 systems, ONIE uses a persistent GPT partition on the mass
 > storage medium signified by the GUID
 > 7412F7D5-A156-4B13-81DC-867174929325.  When ONIE is running this
-> partition is mounted as /mnt/onie-boot.
+> partition is mounted on `/mnt/onie-boot`.
 
 A directory in the persistent ONIE partition is used for staging ONIE
 update images.  This directory is called the ONIE update directory.
@@ -152,10 +151,6 @@ The update image discovery mechanism searches the ONIE update
 directory for pending firmware update images and processes any images
 found in lexicographical order.  This allows for processing multiple
 update images at a time.
-
-Each pending update found in the update directory is retried up to 5
-times if it fails.  This helps cover intermittent failures of firmware
-updates.
 
 Each time an attempt is made to install an update, a "results record"
 is created to track the outcome of the update.  The record includes
@@ -168,12 +163,12 @@ options for dumping the result records and update status.
 
 ### Format of Firmware Update Image
 
-The firmware update image is created just like a NOS installer (or an
-ONIE update image).  The image itself is an executable, traditionally
-written as a self-extracting shell archive.  The additional
-requirement on the firmware update image, same as the ONIE update
-image, is that the image must include the string `ONIE-UPDATER-COOKIE`
-within the first 100 lines of the image.
+The firmware update image is created just like an ONIE update image.
+The image itself is an executable, traditionally written as a
+self-extracting shell archive.  The additional requirement on the
+firmware update image, same as the ONIE update image, is that the
+image must include the string `ONIE-UPDATER-COOKIE` within the first
+100 lines of the image.
 
 For an example of how to create a self-extracting shell archive, see
 the code for the DEMO OS installer.  In this case, instead of the
@@ -182,6 +177,7 @@ script would update the firmware.
 
 In is the responsibility of the hardware vendor to include any
 necessary utilities in the firmware update image.  For example any
-custom programs for updating CPLDs or BIOS images.
+custom programs for updating firmware would need to either be present
+in the base ONIE system or provided by the installer itself.
 
 [[&lt;&lt; Previous: HW Diagnostics|Design-Spec-HW-Diagnostics]] | [[Next: PowerPC HW Requirements >>|Design-Spec-PowerPC-HW-Requirements]]
