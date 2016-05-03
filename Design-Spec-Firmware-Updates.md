@@ -178,7 +178,9 @@ Name                              | Version                    | Attempts |Size 
 ==================================+============================+==========+==============+====================
 onie-firmware-update              | firmware-demo-201605031508 |        0 |     11470711 | 2016-05-03 22:29:27
 ==================================+============================+==========+==============+====================
+root@nos:/tmp# /mnt/onie-boot/onie/tools/bin/onie-boot-mode -q -o update
 root@nos:/tmp# umount /mnt/onie-boot
+root@nos:/tmp# reboot
 ```
 
 This example shows:
@@ -191,7 +193,10 @@ This example shows:
 - executing the `onie-fwpkg` command with the `add` sub-command.  This
   displays any currently pending firmware updates.
 
-Next reboot the system in `ONIE Update` mode and the update is applied.
+- executing the `onie-boot-mode` command to set the system into `ONIE
+  Update` mode for the next boot.
+
+Next the system reboots in `ONIE Update` mode and the update is applied.
 
 ### Firmware Update Image Format
 
