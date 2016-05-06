@@ -37,8 +37,8 @@ at the next reboot.
 How this is done depends on the specific CPU architecture. See these
 sections for the corresponding CPU architectures:
 
--   [[PowerPC NOS Installer|Design-Spec-PowerPC-NOS-Interface#powerpc-nos-installer]]
 -   [[x86 NOS Installer|Design-Spec-x86-NOS-Interface#x86-nos-installer]]
+-   [[U-Boot Platform NOS Installer|Design-Spec-U-Boot-NOS-Interface#powerpc-nos-installer]]
 
 Other than that, the NOS installer can do whatever is necessary to
 persistently install the operating system into the hardware; the
@@ -116,8 +116,8 @@ How to invoke the install operation depends on the specific CPU
 architecture. See these sections for the corresponding CPU
 architectures:
 
-- [[PowerPC Reinstalling or Installing a Different NOS|Design-Spec-PowerPC-NOS-Interface#powerpc-reinstalling-or-installing-a-different-nos]]
 - [[x86 Reinstalling or Installing a Different NOS|Design-Spec-x86-NOS-Interface#x86-reinstalling-or-installing-a-different-nos]]
+- [[U-Boot Platform Reinstalling or Installing a Different NOS|Design-Spec-U-Boot-NOS-Interface#u-boot-platform-reinstalling-or-installing-a-different-nos]]
 
 ## NOS Uninstall
 
@@ -130,8 +130,8 @@ How to invoke the uninstall operation depends on the specific CPU
 architecture. See these sections for the corresponding CPU
 architectures:
 
-- [[PowerPC NOS Uninstall|Design-Spec-PowerPC-NOS-Interface#powerpc-nos-uninstall]]
 - [[x86 NOS Uninstall|Design-Spec-x86-NOS-Interface#x86-nos-uninstall]]
+- [[U-Boot Platform NOS Uninstall|Design-Spec-U-Boot-NOS-Interface#u-boot-platform-nos-uninstall]]
 
 Following the uninstall process, the system returns to the discovery
 and installation phase.
@@ -170,8 +170,8 @@ How to invoke the rescue operation depends on the specific CPU
 architecture. See these sections for the corresponding CPU
 architectures:
 
-- [[PowerPC Rescue and Recovery|Design-Spec-PowerPC-NOS-Interface#powerpc-rescue-and-recovery]]
 - [[x86 Rescue and Recovery|Design-Spec-x86-NOS-Interface#x86-rescue-and-recovery]]
+- [[U-Boot Platform Rescue and Recovery|Design-Spec-U-Boot-NOS-Interface#u-boot-platform-rescue-and-recovery]]
 
 ## Updating and Embedding ONIE
 
@@ -203,7 +203,7 @@ How to invoke the `update` and `embed` operations depends on the
 specific CPU architecture. See these sections for the corresponding
 CPU architectures:
 
-- [[PowerPC Updating and Embedding ONIE|Design-Spec-PowerPC-NOS-Interface#powerpc-updating-and-embedding-onie]]
 - [[x86 Updating and Embedding ONIE|Design-Spec-x86-NOS-Interface#x86-updating-and-embedding-onie]]
+- [[U-Boot Platform Updating and Embedding ONIE|Design-Spec-U-Boot-NOS-Interface#u-boot-updating-and-embedding-onie]]
 
 [[&lt;&lt; Previous: Image Discovery|Design-Spec-SW-Image-Discovery]] | [[Next: Updating ONIE >>|Design-Spec-SW-Updating-ONIE]]

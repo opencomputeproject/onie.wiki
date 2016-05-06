@@ -17,8 +17,8 @@ architecture.
 
 For CPU architecture specific details see these sections:
 
-- [[PowerPC Linux Kernel and Device Tree Source|Design-Spec-PowerPC-Linux-Kernel#powerpc-linux-kernel-and-device-tree-source]]
 - [[x86 Linux Kernel and Integration|Design-Spec-x86-Linux-Kernel#x86-linux-kernel-and-integration]]
+- [[U-Boot Platform Linux Kernel and Device Tree Source|Design-Spec-U-Boot-Linux-Kernel#powerpc-linux-kernel-and-device-tree-source]]
 
 ## Generic Kernel Configuration
 
