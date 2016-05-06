@@ -36,16 +36,15 @@ platforms and the associated
 > [QorIQ PowerPC](http://www.freescale.com/webapp/sps/site/homepage.jsp?code=QORIQ_HOME)
 > CPU.
 
-Every platform must add platform support to the Linux kernel. To add
-support for the platform, the following Linux kernel files must be
-created or modified:
+Every platform must add platform support to the Linux kernel.  In
+general these types of files need to be added or modified:
 
-| File                                                 | Purpose                                                  |
-|------------------------------------------------------|----------------------------------------------------------|
-| `linux/arch/powerpc/boot/dts/vendor_machine.dts`     | Device Tree Source (DTS) for the platform.               |
-| `linux/arch/powerpc/platforms/85xx/Kconfig`          | Kernel configuration fragment that allows the new platform to be selected. |
-| `linux/arch/powerpc/platforms/85xx/Makefile`         | Makefile fragment detailing what C file to compile when the platform is selected. |
-| `linux/arch/powerpc/platforms/85xx/vendor_machine.c` | Platform support C file. Basic initialization and reset. |
+| Files                                           | Purpose                                                  |
+|-------------------------------------------------|----------------------------------------------------------|
+| `linux/arch/$(CPU)/boot/dts/vendor_machine.dts` | Device Tree Source (DTS) for the platform.               |
+| `linux/arch/$(CPU)/.../Kconfig`                 | Kernel configuration fragment that allows the new platform to be selected. |
+| `linux/arch/$(CPU)/.../Makefile`                | Makefile fragment detailing what C file to compile when the platform is selected. |
+| `linux/arch/$(CPU)/.../vendor_machine.c`        | Platform support C file. Basic initialization and reset. |
 
 ## Device Tree Source
 
@@ -58,7 +57,7 @@ properties relevant to ONIE are discussed here.
 |-----------------|--------------|------------------------------------------------|
 | `/`             | `model`      | A string that uniquely identifies the hardware platform. For example, "vendor,model-XYZ". |
 | `/`             | `compatible` | A string that identifies a platform that is compatible with the model. For example, "vendor,model". |
-| `/localbus/nor` | `partitions` | Node that partitions the NOR flash into logical regions. |
+| `/localbus/nor` | `partitions` | Node that partitions the NOR flash into logical regions. NAND flash could also be used.|
 
 ### model and compatible Properties
 
@@ -76,11 +75,7 @@ example:
 See how the `compatible` property is used in
 [[Platform Support C File|Design-Spec-U-Boot-Linux-Kernel#platform-support-c-file]] below.
 
-### NOR Flash Partitioning
-
-The NOR flash partitioning scheme is very important for U-Boot and
-ONIE. For the QorIQ platform, the `/localbus/nor` node defines how the
-NOR flash is partitioned.
+### Boot Flash Partitioning
 
 For an ONIE system the partitioning looks like:
 
@@ -132,7 +127,7 @@ size:
     };
 
 Compare this partitioning scheme to the picture in
-[[NOR Flash Memory Layout|Design-Spec-U-Boot-Boot-Loader#nor-flash-memory-layout]].
+[[Boot Flash Memory Layout|Design-Spec-U-Boot-Boot-Loader#boot-flash-memory-layout]].
 
 > **Warning**
 >
@@ -173,61 +168,17 @@ platform. For example:
 
     obj-$(CONFIG_VENDOR_MACHINE) += vendor_machine.o
 
-## Platform Support C File
+## Platform Support C Files
 
-The platform support C file performs any boot time initializations
+The platform support C files performs any boot time initializations
 necessary for a particular platform. Most of these initialization
-codes can be ported from a similar hardware platform, like a P2020
-reference platform.
+codes can be ported from a similar hardware platform.
 
 If the platform uses a non-standard reset mechanism -- for example, to
 reset the board, it is required to write to a CPLD -- that code would
 live in the platform support C file.
 
-Here is a snippet from a platform support C file for a P2020-based
-platform:
-
-```c
-/* Called during reboot and system shutdown */
-static void vendor_machine_restart(char *cmd)
-{
-        local_irq_disable();
-        writeb(0, (cpld_regs + CPLD_RESET_REG));
-        while (1);
-}
-/*
- * Called very early, device-tree isn't unflattened
- */
-static int __init vendor_machine_probe(void)
-{
-        unsigned long root = of_get_flat_dt_root();
-        if (of_flat_dt_is_compatible(root, "vendor,machine"))
-                return 1;
-        return 0;
-}
-define_machine(vendor_machine) {
-        .name           = "VENDOR Corporation Model MACHINE",
-        .probe          = vendor_machine_probe,
-        .setup_arch     = vendor_machine_setup_arch,
-        .init_IRQ       = vendor_machine_pic_init,
-        .show_cpuinfo   = vendor_machine_show_cpuinfo,
-        .get_irq        = mpic_get_irq,
-        .power_save     = e500_idle,
-        .restart        = vendor_machine_restart,
-        .calibrate_decr = generic_calibrate_decr,
-        .progress       = udbg_progress,
-};
-```
-
-The `vendor_machine_probe()` is called by the kernel at boot time. It
-searches the device tree for a node whose compatible property is
-"vendor,machine". If it finds it, the kernel now knows what type of
-machine is running.
-
-The platform-specific `vendor_machine_restart()` function is called by
-the kernel during system reboot. In this example it is necessary to
-write to a reset register within a board CPLD. Some systems may not
-need this as they can simply use the `HRESET_REQ` signal provided by
-the P2020.
+Any platform specific drivers are also considered to be "platform
+support" C files.
 
 [[&lt;&lt; Previous: U-Boot Platform Boot Loader|Design-Spec-U-Boot-Boot-Loader]] | [[Next: U-Boot Platform NOS Interface >>|Design-Spec-U-Boot-NOS-Interface]]
