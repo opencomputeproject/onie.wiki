@@ -6,6 +6,19 @@
 
 ## U-Boot Platform Hardware Requirements
 
+> **Note**
+>
+> The supported U-Boot Platform CPU architectures are:
+>
+> - PowerPC
+> - ARM 32-bit
+>
+> Collectively, these CPU architectures are called "U-Boot Platforms"
+> throughout this specification.
+>
+> Everything in this section applies to all supported CPU architectures
+> unless otherwise specified.
+
 For general switch hardware requirements see the
 [[Switch Hardware Requirements|Design-Spec-HW-Requirements#switch-hardware-requirements]] section.
 
