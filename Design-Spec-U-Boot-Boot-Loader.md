@@ -7,7 +7,7 @@
 ## Table of Contents
 
 * [U-Boot Boot Loader](#u-boot-boot-loader)
-* [NOR Flash Memory Layout](#nor-flash-memory-layout)
+* [Boot Flash Memory Layout](#boot-flash-memory-layout)
 * [Platform-Dependent Hardware Initialization](#platform-dependent-hardware-initialization)
   * [Environment Variables: consoledev, oniestart and oniesz.b](#environment-variables-consoledev-oniestart-and-onieszb)
   * [Environment Variables: platform and vendor_id](#environment-variables-platform-and-vendor_id)

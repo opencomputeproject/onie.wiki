@@ -170,7 +170,7 @@ platform. For example:
 
 ## Platform Support C Files
 
-The platform support C files performs any boot time initializations
+The platform support C files perform any boot time initializations
 necessary for a particular platform. Most of these initialization
 codes can be ported from a similar hardware platform.
 
