@@ -73,7 +73,7 @@ example:
     };
 
 See how the `compatible` property is used in
-[[Platform Support C File|Design-Spec-U-Boot-Linux-Kernel#platform-support-c-file]] below.
+[[Platform Support C File|Design-Spec-U-Boot-Linux-Kernel#platform-support-c-files]] below.
 
 ### Boot Flash Partitioning
 
@@ -174,11 +174,20 @@ The platform support C files performs any boot time initializations
 necessary for a particular platform. Most of these initialization
 codes can be ported from a similar hardware platform.
 
-If the platform uses a non-standard reset mechanism -- for example, to
-reset the board, it is required to write to a CPLD -- that code would
-live in the platform support C file.
-
 Any platform specific drivers are also considered to be "platform
 support" C files.
+
+The primary responsibilities of the platform support C files in ONIE
+are:
+
+- return true when the kernel probes for a device tree node whose
+  compatible property is "vendor,machine". If it finds it, the kernel
+  now knows what type of machine is running.
+
+- if necessary, implement a platform-specific
+  `vendor_machine_restart()` function to perform a system reboot.
+  This may be necessary for platform that implement a CPLD-based reset
+  mechanism, instead of using a standard CPU architecture reset
+  mechanism.
 
 [[&lt;&lt; Previous: U-Boot Platform Boot Loader|Design-Spec-U-Boot-Boot-Loader]] | [[Next: U-Boot Platform NOS Interface >>|Design-Spec-U-Boot-NOS-Interface]]
