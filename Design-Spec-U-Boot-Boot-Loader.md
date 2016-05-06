@@ -1,12 +1,12 @@
 <!---
-   Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2014 Pete Bratach <pete@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
 ## Table of Contents
 
-* [PowerPC Boot Loader](#powerpc-boot-loader)
+* [U-Boot Boot Loader](#u-boot-boot-loader)
 * [NOR Flash Memory Layout](#nor-flash-memory-layout)
 * [Platform-Dependent Hardware Initialization](#platform-dependent-hardware-initialization)
   * [Environment Variables: consoledev, oniestart and oniesz.b](#environment-variables-consoledev-oniestart-and-onieszb)
@@ -24,11 +24,12 @@
     * [Variable: onie_platformargs](#variable-onie_platformargs)
     * [Variable: onie_debugargs](#variable-onie_debugargs)
 
-## PowerPC Boot Loader
+## U-Boot Boot Loader
 
-On PowerPC platforms, U-Boot provides the startup environment for
-loading and running the ONIE kernel and the network operation system
-(NOS) kernel.
+On U-Boot platforms, the
+[U-Boot boot loader](http://www.denx.de/wiki/U-Boot) provides the
+startup environment for loading and running the ONIE kernel and the
+network operating system (NOS) kernel.
 
 ONIE uses U-Boot for basic services and builds on top of it.
 
@@ -41,7 +42,7 @@ responsibilities as well as platform independent features.
 > machine, called *MACHINE*, manufactured by a hypothetical hardware
 > manufacturer, called *VENDOR*.
 
-## NOR Flash Memory Layout
+## Boot Flash Memory Layout
 
 The typical layout of a 32MB NOR flash for an ONIE system looks like
 this (note that this diagram is not to scale):
@@ -78,6 +79,10 @@ this (note that this diagram is not to scale):
     |                           |
     |                           |
     +---------------------------+  Low Memory Address
+
+> **Note**
+>
+> The system could also use NAND flash for the boot flash storage.
 
 > **Note**
 >
@@ -260,13 +265,14 @@ int mac_read_from_eeprom(void)
 
 ## Platform-Independent U-Boot Features
 
-ONIE-powerpc relies on two fundamental features of U-Boot:
+ONIE on U-Boot Platforms relies on two fundamental features of U-Boot:
 
-- Reading and writing the NOR boot flash.
+- Reading and writing the boot flash.  NOR and NAND I/O must be
+  supported.
 - Reading and writing U-Boot environment variables.
 
-The ONIE kernel and `initramfs` reside in the NOR boot flash, which is
-why ONIE relies on U-Boot's NOR flash I/O.
+The ONIE kernel and `initramfs` reside in the boot flash, which is why
+ONIE relies on U-Boot's flash I/O.
 
 What's more interesting is the use of U-Boot environment variables in
 an ONIE-enabled system, as described in the next section.
@@ -398,4 +404,4 @@ booting ONIE.
 For development and debug use to pass additional kernel arguments when
 booting ONIE.
 
-[[&lt;&lt; Previous: PowerPC HW Requirements|Design-Spec-PowerPC-HW-Requirements]] | [[Next: PowerPC Linux Kernel >>|Design-Spec-PowerPC-Linux-Kernel]]
+[[&lt;&lt; Previous: U-Boot Platform HW Requirements|Design-Spec-U-Boot-HW-Requirements]] | [[Next: U-Boot Platform Linux Kernel >>|Design-Spec-U-Boot-Linux-Kernel]]

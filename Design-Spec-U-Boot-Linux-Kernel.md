@@ -1,10 +1,10 @@
 <!---
-   Copyright (C) 2014-2015 Curt Brune <curt@cumulusnetworks.com>
+   Copyright (C) 2014,2015,2016 Curt Brune <curt@cumulusnetworks.com>
    Copyright (C) 2014 Pete Bratach <pete@cumulusnetworks.com>
    SPDX-License-Identifier:     GPL-2.0
 -->
 
-## PowerPC Linux Kernel and Device Tree Source
+## U-Boot Platform Linux Kernel and Device Tree Source
 
 ONIE provides an environment in which a network operating system (NOS)
 installer can run. As such, the kernel must provide features and
@@ -61,7 +61,7 @@ example:
     };
 
 See how the `compatible` property is used in
-[[Platform Support C File|Design-Spec-PowerPC-Linux-Kernel#platform-support-c-file]] below.
+[[Platform Support C File|Design-Spec-U-Boot-Linux-Kernel#platform-support-c-file]] below.
 
 ### NOR Flash Partitioning
 
@@ -119,7 +119,7 @@ size:
     };
 
 Compare this partitioning scheme to the picture in
-[[NOR Flash Memory Layout|Design-Spec-PowerPC-Boot-Loader#nor-flash-memory-layout]].
+[[NOR Flash Memory Layout|Design-Spec-U-Boot-Boot-Loader#nor-flash-memory-layout]].
 
 > **Warning**
 >
@@ -217,4 +217,4 @@ write to a reset register within a board CPLD. Some systems may not
 need this as they can simply use the `HRESET_REQ` signal provided by
 the P2020.
 
-[[&lt;&lt; Previous: PowerPC Boot Loader|Design-Spec-PowerPC-Boot-Loader]] | [[Next: PowerPC NOS Interface >>|Design-Spec-PowerPC-NOS-Interface]]
+[[&lt;&lt; Previous: U-Boot Platform Boot Loader|Design-Spec-U-Boot-Boot-Loader]] | [[Next: U-Boot Platform NOS Interface >>|Design-Spec-U-Boot-NOS-Interface]]
