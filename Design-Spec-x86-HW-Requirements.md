@@ -97,4 +97,4 @@ recommends that all of these fields be filled in correctly.
 | Thermal State | Optional |
 | Height | Optional - should be in rack units |
 
-[[&lt;&lt; Previous: HW Diagnostics|Design-Spec-Firmware-Updates]] | [[Next: x86 Boot Loader >>|Design-Spec-x86-Boot-Loader]]
+[[&lt;&lt; Previous: Firmware Updates|Design-Spec-Firmware-Updates]] | [[Next: x86 Boot Loader >>|Design-Spec-x86-Boot-Loader]]

@@ -217,4 +217,4 @@ necessary utilities in the firmware update image.  For example any
 custom programs for updating firmware would need to either be present
 in the base ONIE system or provided by the installer itself.
 
-[[&lt;&lt; Previous: HW Diagnostics|Design-Spec-HW-Diagnostics]] | [[Next: PowerPC HW Requirements >>|Design-Spec-PowerPC-HW-Requirements]]
+[[&lt;&lt; Previous: HW Diagnostics|Design-Spec-HW-Diagnostics]] | [[Next: x86 HW Requirements >>|Design-Spec-x86-HW-Requirements]]
