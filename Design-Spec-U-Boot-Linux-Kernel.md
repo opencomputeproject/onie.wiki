@@ -6,6 +6,19 @@
 
 ## U-Boot Platform Linux Kernel and Device Tree Source
 
+> **Note**
+>
+> The supported U-Boot Platform CPU architectures are:
+>
+> - PowerPC
+> - ARM 32-bit
+>
+> Collectively, these CPU architectures are called "U-Boot Platforms"
+> throughout this specification.
+>
+> Everything in this section applies to all supported CPU architectures
+> unless otherwise specified.
+
 ONIE provides an environment in which a network operating system (NOS)
 installer can run. As such, the kernel must provide features and
 services useful for an installer. This places a number of requirements

@@ -18,6 +18,19 @@
 
 ## U-Boot Platform Interface Details
 
+> **Note**
+>
+> The supported U-Boot Platform CPU architectures are:
+>
+> - PowerPC
+> - ARM 32-bit
+>
+> Collectively, these CPU architectures are called "U-Boot Platforms"
+> throughout this specification.
+>
+> Everything in this section applies to all supported CPU architectures
+> unless otherwise specified.
+
 This section describes the U-Boot platform specific methods used to implement
 the NOS interface. See the
 [[Network Operating System Interface|Design-Spec-SW-NOS-Interface#network-operating-system-interface]]
