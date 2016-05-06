@@ -170,7 +170,7 @@ See the
 [[Updating and Embedding ONIE|Design-Spec-SW-NOS-Interface#updating-and-embedding-onie]]
 section for more about the NOS update interface.
 
-## U-Boot Hardware Diagnostics Interface [Optional]
+## U-Boot Platform Hardware Diagnostics Interface [Optional]
 
 This section describes a method for providing a hardware diagnostic
 for U-Boot platforms. See the
