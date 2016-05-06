@@ -38,7 +38,7 @@ How this is done depends on the specific CPU architecture. See these
 sections for the corresponding CPU architectures:
 
 -   [[x86 NOS Installer|Design-Spec-x86-NOS-Interface#x86-nos-installer]]
--   [[U-Boot Platform NOS Installer|Design-Spec-U-Boot-NOS-Interface#powerpc-nos-installer]]
+-   [[U-Boot Platform NOS Installer|Design-Spec-U-Boot-NOS-Interface#u-boot-platform-nos-installer]]
 
 Other than that, the NOS installer can do whatever is necessary to
 persistently install the operating system into the hardware; the

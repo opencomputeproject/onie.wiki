@@ -28,6 +28,9 @@ additional hardware requirements.
 > ONIE has no specific CPU architecture requirements -- it is Linux.
 >
 > Currently ONIE supports x86, PowerPC and 32-bit ARM CPU architectures.
+>
+> PowerPC and ARM 32-bit both utilize the U-Boot boot loader and are
+> called "U-Boot Platforms" throughout this specification.
 
 This section lists the switch hardware requirements for an
 ONIE-compatible switching platform.
