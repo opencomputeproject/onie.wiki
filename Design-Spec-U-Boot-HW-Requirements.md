@@ -19,4 +19,4 @@ The hardware requirements for U-Boot Platforms are:
 | Non-volatile board information       | An EEPROM (or NOR / NAND flash) to store board information and manufacturing data, like the device serial number and network MAC address. |
 | Ethernet management port             | Required to download an operating system installer. |
 
-[[&lt;&lt; Previous: HW Diagnostics|Design-Spec-HW-Diagnostics]] | [[Next: U-Boot Platform Boot Loader >>|Design-Spec-U-Boot-Boot-Loader]]
+[[&lt;&lt; Previous: x86 Virtual Machine|Design-Spec-x86-Virtual-Machine]] | [[Next: U-Boot Platform Boot Loader >>|Design-Spec-U-Boot-Boot-Loader]]
