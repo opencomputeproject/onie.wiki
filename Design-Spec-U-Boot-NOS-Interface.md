@@ -6,15 +6,15 @@
 
 ## Table of Contents
 
-* [U-Boot Interface Details](#powerpc-interface-details)
-* [U-Boot Adding Kernel Command Arguments](#powerpc-adding-kernel-command-arguments)
-* [U-Boot NOS Interface](#powerpc-nos-interface)
-  * [U-Boot NOS Installer](#powerpc-nos-installer)
-  * [U-Boot Reinstalling or Installing a Different NOS](#powerpc-reinstalling-or-installing-a-different-nos)
-  * [U-Boot NOS Uninstall](#powerpc-nos-uninstall)
-  * [U-Boot Rescue and Recovery](#powerpc-rescue-and-recovery)
-  * [U-Boot Updating and Embedding ONIE](#powerpc-updating-and-embedding-onie)
-* [U-Boot Hardware Diagnostics Interface [Optional]](#powerpc-hardware-diagnostics-interface-optional)
+* [U-Boot Interface Details](#u-boot-interface-details)
+* [U-Boot Adding Kernel Command Arguments](#u-boot-adding-kernel-command-arguments)
+* [U-Boot NOS Interface](#u-boot-nos-interface)
+  * [U-Boot NOS Installer](#u-boot-nos-installer)
+  * [U-Boot Reinstalling or Installing a Different NOS](#u-boot-reinstalling-or-installing-a-different-nos)
+  * [U-Boot NOS Uninstall](#u-boot-nos-uninstall)
+  * [U-Boot Rescue and Recovery](#u-boot-rescue-and-recovery)
+  * [U-Boot Updating and Embedding ONIE](#u-boot-updating-and-embedding-onie)
+* [U-Boot Hardware Diagnostics Interface [Optional]](#u-boot-hardware-diagnostics-interface-optional)
 
 ## U-Boot Platform Interface Details
 
