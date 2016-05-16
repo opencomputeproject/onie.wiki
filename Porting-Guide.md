@@ -85,7 +85,7 @@ Optional Parameters:
 
 | Parameter           | Meaning                                                            | Default      |
 |---------------------|--------------------------------------------------------------------|--------------|
-| FIRMWARE_UPDATE_ENABLE | Build a vendor supplied firmware update | No |
+| FIRMWARE_UPDATE_ENABLE | Build a vendor supplied firmware update | no |
 | CONSOLE_SPEED | Serial console baud rate | 115200 |
 | SERIAL_CONSOLE_ENABLE | Use serial line for console output, otherwise use VGA | yes |
 | CONSOLE_DEV | serial TTY instance to use for console | ttyS0 |
@@ -98,19 +98,19 @@ Optional Utilities and Features to Include:
 
 | Utility / Feature           | Meaning                                                            | Default      |
 |---------------------|--------------------------------------------------------------------|--------------|
-| MTDUTILS_ENABLE     | MTD flash utilities | Yes, for U-Boot platforms |
-| GPT_ENABLE | GUID Partition Table (GPT) disk partitions | Yes |
-| LVM2_ENABLE | Logical Volume Manager support | Yes |
-| PARTED_ENABLE | parted disk partitioning tool | Yes |
-| GRUB_ENABLE | GRUB boot loader support | Yes, for x86_64 platforms |
-| UEFI_ENABLE     | Build ONIE for a UEFI machine | No |
-| I2CTOOLS_ENABLE | I2C peek/poke utilites | Yes |
-| DMIDECODE_ENABLE | dmidecode (SMBIOS information) utility | Yes, for x86_64 platforms |
-| ETHTOOL_ENABLE | ethtool utility | Yes |
-| ACPI_ENABLE | Support for ACPI and related utilities | Yes, for x86_64 platforms |
-| KEXEC_ENABLE | kexec utility | Yes |
-| FLASHROM_ENABLE | flashrom BIOS programming utility | Yes, for x86_64 platforms |
-| IPMITOOL_ENABLE | IPMI utility | No |
+| MTDUTILS_ENABLE     | MTD flash utilities | yes, for U-Boot platforms |
+| GPT_ENABLE | GUID Partition Table (GPT) disk partitions | yes |
+| LVM2_ENABLE | Logical Volume Manager support | yes |
+| PARTED_ENABLE | parted disk partitioning tool | yes |
+| GRUB_ENABLE | GRUB boot loader support | yes, for x86_64 platforms |
+| UEFI_ENABLE     | Build ONIE for a UEFI machine | no |
+| I2CTOOLS_ENABLE | I2C peek/poke utilites | yes |
+| DMIDECODE_ENABLE | dmidecode (SMBIOS information) utility | yes, for x86_64 platforms |
+| ETHTOOL_ENABLE | ethtool utility | yes |
+| ACPI_ENABLE | Support for ACPI and related utilities | yes, for x86_64 platforms |
+| KEXEC_ENABLE | kexec utility | yes |
+| FLASHROM_ENABLE | flashrom BIOS programming utility | yes, for x86_64 platforms |
+| IPMITOOL_ENABLE | IPMI utility | no |
 
 
 [[&lt;&lt; Previous: Contributing|Contributing]] | [[Next: Testing Guide >>|Testing-Guide]]
