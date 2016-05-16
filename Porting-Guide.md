@@ -66,4 +66,51 @@ entries should be checked and verified:
 - Verify the `onie-self-update <ONIE updater URL>` command works from
     rescue mode.
 
+## Machine Configuration: `machine.make`
+
+The `machine.make` Makefile fragment defines a number of aspects about
+the machine.  Some of the configuration parameters are required, while
+others have reasonable defaults.
+
+The required parameters:
+
+| Parameter           | Meaning                                                                  |
+|---------------------|--------------------------------------------------------------------------|
+| ONIE_ARCH     | CPU architecture for the machine type: x86_64, armv7a, powerpc-softfloat |
+| VENDOR_REV | Machine hardware revision. "0" is a good choice for a machine |
+| SWITCH_ASIC_VENDOR | used to further differentiate the platform in the ONIE waterfall.  This string should be the stock ticker symbol of the ASIC vendor, in lower case. |
+| VENDOR_ID | Vendor ID -- IANA Private Enterprise Number: http://www.iana.org/assignments/enterprise-numbers|
+
+Optional Parameters:
+
+| Parameter           | Meaning                                                            | Default      |
+|---------------------|--------------------------------------------------------------------|--------------|
+| FIRMWARE_UPDATE_ENABLE | Build a vendor supplied firmware update | No |
+| CONSOLE_SPEED | Serial console baud rate | 115200 |
+| SERIAL_CONSOLE_ENABLE | Use serial line for console output, otherwise use VGA | yes |
+| CONSOLE_DEV | serial TTY instance to use for console | ttyS0 |
+| EXTRA_CMDLINE_LINUX | Extra kernel command line parameters to pass to the ONIE Linux kenrel | none |
+| RECOVERY_DEFAULT_ENTRY | Default menu option when booting a recovery image (rescue or embed) | rescue |
+| SKIP_ETHMGMT_MACS | Should ONIE skip programming the Ethernet management interface MAC addresses? | no |
+| VENDOR_VERSION | Optional string to append to the ONIE version string | emptry |
+
+Optional Utilities and Features to Include:
+
+| Utility / Feature           | Meaning                                                            | Default      |
+|---------------------|--------------------------------------------------------------------|--------------|
+| MTDUTILS_ENABLE     | MTD flash utilities | Yes, for U-Boot platforms |
+| GPT_ENABLE | GUID Partition Table (GPT) disk partitions | Yes |
+| LVM2_ENABLE | Logical Volume Manager support | Yes |
+| PARTED_ENABLE | parted disk partitioning tool | Yes |
+| GRUB_ENABLE | GRUB boot loader support | Yes, for x86_64 platforms |
+| UEFI_ENABLE     | Build ONIE for a UEFI machine | No |
+| I2CTOOLS_ENABLE | I2C peek/poke utilites | Yes |
+| DMIDECODE_ENABLE | dmidecode (SMBIOS information) utility | Yes, for x86_64 platforms |
+| ETHTOOL_ENABLE | ethtool utility | Yes |
+| ACPI_ENABLE | Support for ACPI and related utilities | Yes, for x86_64 platforms |
+| KEXEC_ENABLE | kexec utility | Yes |
+| FLASHROM_ENABLE | flashrom BIOS programming utility | Yes, for x86_64 platforms |
+| IPMITOOL_ENABLE | IPMI utility | No |
+
+
 [[&lt;&lt; Previous: Contributing|Contributing]] | [[Next: Testing Guide >>|Testing-Guide]]
