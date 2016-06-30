@@ -50,10 +50,11 @@ definitions:
 
 | Silicon Vendor | String |
 |----------------|--------|
-| Broadcom  | bcm |
-| Centec | centec |
-| Mellanox | mlnx |
-| Qemu | qemu |
+| Broadcom  | `bcm` |
+| Centec | `centec` |
+| Mellanox | `mlnx` |
+| Nephos | `nephos` |
+| Qemu | `qemu` |
 | Unknown | unknown |
 
 > **Note**
