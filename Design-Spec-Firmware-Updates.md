@@ -69,6 +69,18 @@ The work flow of a firmware update within ONIE goes as follows:
 The update should not require a re-install of the NOS or wipe out any
 partitions.
 
+> **Note**
+>
+> Depending on the hardware platform and the firmware being updated,
+> sometimes a reboot is not sufficient.  For example a COLD boot is
+> required for the firmware or CPLD update to take effect.
+> 
+> To handle this case, a firmware update can specify a reboot command
+> to use, by placing an executable in `/tmp/reboot-cmd`.  The ONIE
+> firmware update framework will detect this and use it for rebooting
+> the machine.  The executable could be a script that writes a CPLD 
+> cold boot reset register for example.
+
 ### Initiating Firmware Updates from the NOS
 
 It is possible to deploy an ONIE firmware updater image using the
