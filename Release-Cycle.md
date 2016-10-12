@@ -53,8 +53,9 @@ without any formal commitment.
 
 | Version | Merge Window Closes | Approx. Release Date |
 |---------|---------------------|----------------------|
-| 2015.11 | Wed, Oct 21, 2015 | Wed, Nov 18, 2015 |
-| 2016.02 | Wed, Jan 20, 2016 | Wed, Feb 17, 2016 |
-| 2016.05 | Wed, Apr 20, 2016 | Wed, May 18, 2016 |
 | 2016.08 | Wed, Jul 20, 2016 | Wed, Aug 17, 2016 |
 | 2016.11 | Wed, Oct 19, 2016 | Wed, Nov 16, 2016 |
+| 2017.02 | Wed, Jan 18, 2017 | Wed, Feb 15, 2017 |
+| 2017.05 | Wed, Apr 19, 2017 | Wed, May 17, 2017 |
+| 2017.08 | Wed, Jul 19, 2017 | Wed, Aug 16, 2017 |
+| 2017.11 | Wed, Oct 18, 2017 | Wed, Nov 15, 2017 |
