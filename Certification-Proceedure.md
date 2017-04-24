@@ -47,3 +47,5 @@ Test cases 10, 11, 12, 46, 47, and 48 will be marked as **N/A** as those release
 **NOTE**: Starting with ONIE Release **2015.08**, the following new tests were added for features [#219](https://github.com/opencomputeproject/onie/pull/219) (using well known server name) and [#222](https://github.com/opencomputeproject/onie/pull/222) (using IPv4 Link Local address RFC-3927): 80 to 109 (30 new tests).
 
 **NOTE**: Starting with ONIE release **2016.05**, 18 more tests were added for the [new image naming scheme] (https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery#default-file-name-search-order) along with test number realignment.
+
+**NOTE**: For ONIE Release prior to **2017.05**, Tests 13 and 73 will be marked as **N/A** as those releases of ONIE contained a bug that prevents compliance.  ONIE release **2017.05** corrects this behavior.
