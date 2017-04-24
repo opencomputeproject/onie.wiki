@@ -396,7 +396,7 @@ conjunction with the default file names:
 |--------------|------|-----|
 | 67 | TFTP Bootfile | Contents of bootfile [[1](#_1)] |
 | 72 | HTTP Server IP | `http://$http_server_ip/${onie_default_installer_names}` |
-| 66 | TFTP Server IP | `http://$tftp_server_ip/${onie_default_installer_names}` |
+| 150 | TFTP Server IP | `http://$tftp_server_ip/${onie_default_installer_names}` |
 | 54 | DHCP Server IP | `http://$dhcp_server_ip/${onie_default_installer_names}` |
 
 #### Default ONIE image server name `onie-server`
