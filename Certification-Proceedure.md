@@ -14,6 +14,7 @@
 The certification of ONIE (starting with 2014.08) has the following processes.
 
 ### Prerequisites
+* ONIE image must be based on an ONIE release (i.e. 2014.08, 2014.11, etc...)
 * ONIE images for the device is openly available on the vendor's website (not behind a pay wall and not requiring a login)
 * ONIE source code for the device is open available
    * preferably in the main ONIE repository on [GitHub](https://github.com/opencomputeproject/onie)
