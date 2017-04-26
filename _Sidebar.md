@@ -31,7 +31,7 @@
   * [[Testing Overview|Testing-Overview]]
   * [[Testing Using OCE|Testing-OCE]]
   * [[NOS Validation|NOS-Validation]]
-  * [[Certification Proceedure|Certification-Proceedure]]
+  * [[Certification Procedure|Certification-Procedure]]
 * [[For Developers|Developers]]
   * [[Building|Building-ONIE]]
   * [[Debugging|Debugging]]
