@@ -103,6 +103,9 @@ For details, here is the complete help for `onie-sysinfo` follows:
             -t
                     ONIE partition type
 
+            -S
+                    ONIE silicon switch vendor
+
             -a
                     Dump all information.
 
