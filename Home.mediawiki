@@ -9,7 +9,7 @@ Incubated and adopted by the [http://www.opencompute.org/ Open Compute Project] 
 :- [mailto:michaelsh@nvidia.com Michael Shych] (NVIDIA)
 
 = Documentation =
-* OCP Presentation Template - please contact [mailto:michael@opencompute.org Michael Schill] or [mailto:archna@opencompute.org Archna Haylock] for a copy
+* OCP Presentation Template - please contact [mailto:michael@opencompute.org Michael Schill] for a copy
 
 * [https://opencomputeproject.github.io/onie/ ONIE Documentation Pages]
 
