@@ -1,0 +1,48 @@
+= Open Network Install Environment =
+
+Created by [http://cumulusnetworks.com/ Cumulus Networks, Inc.] in 2012, the Open Network Install Environment (ONIE) Project is a small operating system, pre-installed as firmware on bare metal network switches, that provides an environment for automated operating system provisioning.
+
+Incubated and adopted by the [http://www.opencompute.org/ Open Compute Project] in 2013, the ONIE project enables a bare metal network switch ecosystem where end users can choose among different network operating systems.  ONIE enables switch hardware suppliers to manage their operations based on a small number of hardware SKUs.  This in turn creates economies of scale in manufacturing and distribution enabling a thriving ecosystem of both network hardware and operating system alternatives.
+
+=Sub-Project Leadership=
+
+:- [mailto:michaelsh@nvidia.com Michael Shych] (NVIDIA)
+
+= Documentation =
+* OCP Presentation Template - please contact [mailto:michael@opencompute.org Michael Schill] or [mailto:archna@opencompute.org Archna Haylock] for a copy
+
+* [https://opencomputeproject.github.io/onie/ ONIE Documentation Pages]
+
+= Testing =
+
+* [https://opencomputeproject.github.io/onie/testing-certification/ ONIE Testing]]
+
+= Contact Us =
+
+Send questions, bugs, patches, comments and ideas to [mailto:OCP-ONIE@OCP-All.groups.io ONIE Mailing List].
+
+Join the mailing list: https://ocp-all.groups.io/g/OCP-ONIE
+
+= Source Code =
+
+The ONIE git repository is hosted on GitHub: [https://github.com/opencomputeproject/onie https://github.com/opencomputeproject/onie].
+
+= Proposals =
+
+=Regular Project Calls=
+
+:- [https://opencompute-org.zoom.us/j/84732072829?pwd=alZvdEI0MC9iTVUxRE1BSTh6dlhJdz09 Call Link]
+
+:- Dial by your location
+:- +1 929 205 6099 US (New York)
+:- +1 301 715 8592 US (Washington DC)
+:- +1 312 626 6799 US (Chicago)
+:- +1 669 900 6833 US (San Jose)
+:- +1 253 215 8782 US (Tacoma)
+:- +1 346 248 7799 US (Houston)
+
+:- Meeting ID: 847 3207 2829
+:- [https://opencompute-org.zoom.us/u/kuvIzdfx1 Find your local number]
+
+==Minutes and Recordings from Past Calls==
+[[Networking/ONIE/MeetingMinutes|Previous Meeting Minutes and Recordings]]
