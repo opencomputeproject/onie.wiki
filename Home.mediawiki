@@ -31,7 +31,7 @@ The ONIE git repository is hosted on GitHub: [https://github.com/opencomputeproj
 
 =Regular Project Calls=
 
-:- [https://opencompute-org.zoom.us/j/84732072829?pwd=alZvdEI0MC9iTVUxRE1BSTh6dlhJdz09 Call Link]
+:- [https://opencompute-org.zoom.us/j/84732072829?pwd=alZvdEI0MC9iTVUxRE1BSTh6dlhJdz09 Zoom Call Link]
 
 :- Dial by your location
 :- +1 929 205 6099 US (New York)
@@ -45,4 +45,4 @@ The ONIE git repository is hosted on GitHub: [https://github.com/opencomputeproj
 :- [https://opencompute-org.zoom.us/u/kuvIzdfx1 Find your local number]
 
 ==Minutes and Recordings from Past Calls==
-[[Networking/ONIE/MeetingMinutes|Previous Meeting Minutes and Recordings]]
+:- Coming Soon
